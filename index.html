@@ -1,0 +1,2122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>ReGlow — AI-Powered Beauty Rebranding Studio</title>
+<meta name="description" content="ReGlow is an interactive rebranding studio for beauty and makeup brands. Choose a style and audience, and instantly generate a logo, color palette, slogan, social posts, a magazine ad, a mood board and a growth forecast." />
+<meta name="author" content="A Grade 10 Design & Technology Project" />
+<meta property="og:title" content="ReGlow — AI-Powered Beauty Rebranding Studio" />
+<meta property="og:description" content="Rebrand any beauty company in minutes. Logos, palettes, social posts, magazine ads, mood boards and a sales-growth forecast." />
+<meta property="og:type" content="website" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;0,800;0,900;1,500&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,500&family=DM+Serif+Display:ital@0;1&family=Jost:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=Space+Grotesk:wght@400;500;600;700&family=Poppins:wght@400;500;600;700;800&family=Quicksand:wght@400;500;600;700&family=Fredoka:wght@400;500;600;700&family=Anton&family=Archivo+Black&display=swap" rel="stylesheet" />
+<style>
+/* ============================================================
+   ReGlow — Beauty Rebranding Studio
+   A Grade 10 Design & Technology project
+   Single-file build: HTML + CSS + JavaScript, no dependencies.
+   ============================================================ */
+
+:root{
+  --ink:#1b1a22;
+  --ink-soft:#4a4854;
+  --muted:#86838f;
+  --cream:#fbf8f4;
+  --paper:#ffffff;
+  --line:#e9e3da;
+  --line-soft:#f0ebe3;
+  --rg-plum:#6b3fa0;
+  --rg-rose:#e94f7c;
+  --rg-peach:#f6a97e;
+  --rg-grad:linear-gradient(125deg,#6b3fa0 0%,#e94f7c 52%,#f6a97e 100%);
+  --rg-grad-soft:linear-gradient(125deg,#f3ecfa 0%,#fdeef2 55%,#fdf1e9 100%);
+  --shadow-sm:0 2px 10px rgba(40,30,55,.06);
+  --shadow:0 14px 40px rgba(40,30,55,.10);
+  --shadow-lg:0 30px 70px rgba(40,30,55,.16);
+  --r-sm:12px; --r:18px; --r-lg:26px;
+  --maxw:1180px;
+}
+
+*{box-sizing:border-box;margin:0;padding:0;}
+html{scroll-behavior:smooth;}
+body{
+  font-family:'Jost',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;
+  background:var(--cream);
+  color:var(--ink);
+  line-height:1.6;
+  -webkit-font-smoothing:antialiased;
+  overflow-x:hidden;
+}
+h1,h2,h3,h4{font-family:'Playfair Display',Georgia,serif;font-weight:700;line-height:1.14;letter-spacing:-.01em;}
+a{color:inherit;}
+img{max-width:100%;}
+.wrap{max-width:var(--maxw);margin:0 auto;padding:0 28px;}
+.eyebrow{
+  font-size:12.5px;font-weight:600;letter-spacing:.22em;text-transform:uppercase;
+  color:var(--rg-rose);display:inline-block;
+}
+.serif-accent{font-family:'Playfair Display',serif;font-style:italic;font-weight:500;}
+
+/* ---------- buttons ---------- */
+.btn{
+  display:inline-flex;align-items:center;gap:9px;
+  font-family:'Jost',sans-serif;font-size:15.5px;font-weight:600;
+  padding:15px 30px;border-radius:100px;border:none;cursor:pointer;
+  text-decoration:none;transition:transform .18s ease,box-shadow .18s ease,background .18s ease;
+}
+.btn-primary{background:var(--rg-grad);color:#fff;box-shadow:0 12px 28px rgba(233,79,124,.34);}
+.btn-primary:hover{transform:translateY(-2px);box-shadow:0 18px 36px rgba(233,79,124,.42);}
+.btn-ghost{background:var(--paper);color:var(--ink);border:1.5px solid var(--line);}
+.btn-ghost:hover{border-color:var(--rg-rose);color:var(--rg-rose);transform:translateY(-2px);}
+.btn-sm{padding:9px 17px;font-size:13px;}
+
+/* ---------- nav ---------- */
+.nav{
+  position:sticky;top:0;z-index:60;
+  background:rgba(251,248,244,.86);backdrop-filter:blur(12px);
+  border-bottom:1px solid var(--line-soft);
+}
+.nav-inner{display:flex;align-items:center;justify-content:space-between;height:72px;}
+.brand{display:flex;align-items:center;gap:11px;font-weight:700;font-size:21px;letter-spacing:-.02em;}
+.brand .dot{
+  width:30px;height:30px;border-radius:50%;background:var(--rg-grad);
+  display:grid;place-items:center;color:#fff;font-family:'Playfair Display',serif;
+  font-size:16px;font-weight:800;box-shadow:0 6px 14px rgba(233,79,124,.4);
+}
+.brand b{font-family:'Playfair Display',serif;font-weight:800;}
+.nav-links{display:flex;align-items:center;gap:30px;}
+.nav-links a{font-size:14.5px;font-weight:500;color:var(--ink-soft);text-decoration:none;transition:color .15s;}
+.nav-links a:hover{color:var(--rg-rose);}
+.nav-cta{font-size:13px!important;padding:11px 22px!important;}
+
+/* ---------- hero ---------- */
+.hero{position:relative;padding:90px 0 70px;overflow:hidden;}
+.blob{
+  position:absolute;border-radius:50%;filter:blur(70px);opacity:.55;z-index:0;pointer-events:none;
+}
+.blob-1{width:520px;height:520px;background:#f3c6d7;top:-180px;right:-120px;}
+.blob-2{width:440px;height:440px;background:#d9c9f0;bottom:-220px;left:-160px;opacity:.5;}
+.hero-inner{position:relative;z-index:2;text-align:center;max-width:880px;margin:0 auto;}
+.hero h1{font-size:clamp(40px,6.2vw,76px);margin:20px 0 0;}
+.hero h1 .grad{
+  background:var(--rg-grad);-webkit-background-clip:text;background-clip:text;color:transparent;
+}
+.hero p.lede{
+  font-size:clamp(17px,2vw,21px);color:var(--ink-soft);max-width:620px;margin:24px auto 0;
+}
+.hero-cta{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;margin-top:34px;}
+.hero-note{margin-top:18px;font-size:13.5px;color:var(--muted);}
+.hero-chips{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:46px;}
+.hero-chip{
+  background:var(--paper);border:1px solid var(--line);border-radius:100px;
+  padding:9px 17px;font-size:13px;font-weight:500;color:var(--ink-soft);
+  display:flex;align-items:center;gap:8px;box-shadow:var(--shadow-sm);
+}
+.hero-chip .sw{width:13px;height:13px;border-radius:50%;}
+
+/* ---------- section shell ---------- */
+.section{padding:78px 0;}
+.section-head{text-align:center;max-width:680px;margin:0 auto 50px;}
+.section-head h2{font-size:clamp(30px,4vw,44px);margin-top:12px;}
+.section-head p{color:var(--ink-soft);font-size:16.5px;margin-top:14px;}
+
+/* ---------- how it works ---------- */
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;}
+.step{
+  background:var(--paper);border:1px solid var(--line);border-radius:var(--r-lg);
+  padding:34px 28px;box-shadow:var(--shadow-sm);position:relative;transition:transform .2s,box-shadow .2s;
+}
+.step:hover{transform:translateY(-5px);box-shadow:var(--shadow);}
+.step-num{
+  font-family:'Playfair Display',serif;font-size:15px;font-weight:800;color:#fff;
+  width:40px;height:40px;border-radius:12px;background:var(--rg-grad);
+  display:grid;place-items:center;margin-bottom:18px;
+}
+.step h3{font-size:21px;margin-bottom:8px;}
+.step p{color:var(--ink-soft);font-size:14.5px;}
+
+/* ---------- builder ---------- */
+.builder{background:var(--rg-grad-soft);}
+.builder-card{
+  background:var(--paper);border:1px solid var(--line);border-radius:var(--r-lg);
+  box-shadow:var(--shadow);max-width:920px;margin:0 auto;overflow:hidden;
+}
+.builder-body{padding:42px 46px;}
+.field{margin-bottom:34px;}
+.field:last-child{margin-bottom:0;}
+.field-label{display:flex;align-items:baseline;gap:10px;margin-bottom:14px;}
+.field-step{
+  font-family:'Playfair Display',serif;font-weight:800;font-size:13px;color:#fff;
+  background:var(--ink);width:26px;height:26px;border-radius:8px;display:grid;place-items:center;flex:none;
+}
+.field-label h3{font-size:20px;}
+.field-label span{font-size:13.5px;color:var(--muted);}
+.text-input{
+  width:100%;font-family:'Jost',sans-serif;font-size:17px;color:var(--ink);
+  padding:15px 18px;border:1.5px solid var(--line);border-radius:var(--r-sm);
+  background:var(--cream);transition:border-color .15s,box-shadow .15s;
+}
+.text-input:focus{outline:none;border-color:var(--rg-rose);box-shadow:0 0 0 4px rgba(233,79,124,.12);}
+.text-input::placeholder{color:#bdb9c2;}
+
+.chip-grid{display:grid;gap:11px;}
+.style-grid{grid-template-columns:repeat(5,1fr);}
+.aud-grid{grid-template-columns:repeat(5,1fr);}
+.chip{
+  border:1.5px solid var(--line);border-radius:var(--r-sm);background:var(--cream);
+  padding:13px 11px 12px;cursor:pointer;text-align:center;transition:all .16s ease;
+  display:flex;flex-direction:column;align-items:center;gap:8px;
+}
+.chip:hover{border-color:var(--rg-peach);transform:translateY(-3px);}
+.chip.on{border-color:var(--rg-rose);background:#fff;box-shadow:0 8px 20px rgba(233,79,124,.18);}
+.chip.on .chip-name{color:var(--rg-rose);}
+.chip-sw{width:100%;height:34px;border-radius:8px;}
+.chip-name{font-size:13px;font-weight:600;letter-spacing:-.01em;}
+.chip-emoji{font-size:24px;line-height:1;}
+.chip-sub{font-size:10.5px;color:var(--muted);line-height:1.3;}
+
+details.biz{
+  margin-top:8px;border:1.5px dashed var(--line);border-radius:var(--r-sm);
+  background:var(--cream);overflow:hidden;
+}
+details.biz summary{
+  cursor:pointer;list-style:none;padding:15px 18px;font-weight:600;font-size:14.5px;
+  display:flex;align-items:center;gap:10px;
+}
+details.biz summary::-webkit-details-marker{display:none;}
+details.biz summary .tw{transition:transform .2s;font-size:13px;color:var(--rg-rose);}
+details.biz[open] summary .tw{transform:rotate(45deg);}
+details.biz summary .opt{margin-left:auto;font-size:11.5px;font-weight:500;color:var(--muted);text-transform:uppercase;letter-spacing:.1em;}
+.biz-body{padding:6px 18px 20px;display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px;}
+.biz-field label{display:block;font-size:12.5px;font-weight:600;color:var(--ink-soft);margin-bottom:6px;}
+.biz-field .text-input{font-size:15px;padding:11px 13px;background:var(--paper);}
+.biz-field select.text-input{cursor:pointer;}
+.biz-hint{grid-column:1/-1;font-size:12px;color:var(--muted);margin-top:-2px;}
+
+.builder-foot{
+  border-top:1px solid var(--line-soft);padding:24px 46px;display:flex;
+  align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap;
+}
+.builder-foot .picked{font-size:13.5px;color:var(--ink-soft);}
+.builder-foot .picked b{color:var(--ink);}
+.err{color:var(--rg-rose);font-size:13px;font-weight:600;}
+
+/* ---------- loading overlay ---------- */
+.loader{
+  position:fixed;inset:0;z-index:200;background:rgba(251,248,244,.96);
+  display:none;flex-direction:column;align-items:center;justify-content:center;gap:22px;
+}
+.loader.on{display:flex;}
+.loader-ring{
+  width:62px;height:62px;border-radius:50%;
+  border:4px solid #efe6f3;border-top-color:var(--rg-rose);
+  animation:spin .8s linear infinite;
+}
+@keyframes spin{to{transform:rotate(360deg);}}
+.loader-msg{font-family:'Playfair Display',serif;font-size:21px;font-style:italic;color:var(--rg-plum);}
+
+/* ---------- results ---------- */
+.results{display:none;}
+.results.on{display:block;}
+.result-banner{
+  background:var(--ink);color:#fff;border-radius:var(--r-lg);padding:30px 36px;
+  display:flex;align-items:center;justify-content:space-between;gap:24px;flex-wrap:wrap;
+  margin-bottom:30px;
+}
+.result-banner h2{color:#fff;font-size:30px;}
+.result-banner .meta{font-size:14px;color:#cfc9d8;margin-top:6px;}
+.result-banner .meta b{color:var(--rg-peach);}
+.banner-actions{display:flex;gap:10px;flex-wrap:wrap;}
+.banner-actions .btn-ghost{background:transparent;color:#fff;border-color:rgba(255,255,255,.25);}
+.banner-actions .btn-ghost:hover{border-color:var(--rg-peach);color:var(--rg-peach);}
+
+.res-card{
+  background:var(--paper);border:1px solid var(--line);border-radius:var(--r-lg);
+  padding:34px 36px;box-shadow:var(--shadow-sm);margin-bottom:24px;
+}
+.res-head{display:flex;align-items:center;gap:14px;margin-bottom:8px;flex-wrap:wrap;}
+.res-icon{
+  width:44px;height:44px;border-radius:13px;background:var(--rg-grad-soft);
+  display:grid;place-items:center;font-size:22px;flex:none;
+}
+.res-head h3{font-size:25px;}
+.res-head .feat-tag{
+  font-size:11px;font-weight:600;letter-spacing:.13em;text-transform:uppercase;
+  color:var(--rg-plum);background:#f1ebf8;padding:5px 11px;border-radius:100px;
+}
+.res-head .regen{margin-left:auto;}
+.regen{
+  border:1.5px solid var(--line);background:var(--paper);border-radius:100px;
+  padding:8px 15px;font-size:12.5px;font-weight:600;color:var(--ink-soft);cursor:pointer;
+  display:inline-flex;align-items:center;gap:7px;transition:all .15s;font-family:'Jost',sans-serif;
+}
+.regen:hover{border-color:var(--rg-rose);color:var(--rg-rose);}
+.res-sub{color:var(--muted);font-size:14px;margin-bottom:22px;}
+
+/* identity */
+.slogan-box{
+  background:var(--rg-grad-soft);border-radius:var(--r);padding:30px;text-align:center;margin-bottom:24px;
+}
+.slogan-box .lab{font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--rg-rose);font-weight:600;}
+.slogan-box .slogan{font-family:'Playfair Display',serif;font-size:clamp(24px,3.4vw,38px);font-weight:700;margin-top:8px;}
+.logo-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:6px;}
+.logo-opt{
+  border:1.5px solid var(--line);border-radius:var(--r);overflow:hidden;cursor:pointer;
+  transition:all .16s;background:#fff;
+}
+.logo-opt:hover{transform:translateY(-4px);box-shadow:var(--shadow);}
+.logo-opt.on{border-color:var(--rg-rose);box-shadow:0 10px 26px rgba(233,79,124,.2);}
+.logo-stage{height:150px;display:grid;place-items:center;padding:14px;}
+.logo-opt .cap{
+  border-top:1px solid var(--line-soft);padding:9px 12px;font-size:12px;font-weight:600;
+  display:flex;justify-content:space-between;align-items:center;color:var(--ink-soft);
+}
+.logo-opt .cap .pick{color:var(--rg-rose);opacity:0;transition:opacity .15s;}
+.logo-opt.on .cap .pick{opacity:1;}
+.personality{
+  background:var(--cream);border-left:3px solid var(--rg-rose);border-radius:0 var(--r-sm) var(--r-sm) 0;
+  padding:18px 22px;font-size:15.5px;color:var(--ink-soft);
+}
+.personality b{color:var(--ink);}
+.trait-row{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px;}
+.trait{background:#fff;border:1px solid var(--line);border-radius:100px;padding:5px 13px;font-size:12.5px;font-weight:600;}
+
+/* motif picker + logo evolution + generate-more */
+.motif-grid{grid-template-columns:repeat(5,1fr);}
+.chip-motif{width:100%;height:50px;display:grid;place-items:center;}
+.chip-motif svg{height:46px;width:auto;max-width:92%;}
+.evolution{display:grid;grid-template-columns:1fr 1fr;gap:20px;align-items:center;background:var(--cream);border:1px solid var(--line);border-radius:var(--r);padding:20px;margin:6px 0 24px;}
+.evo-tag{display:block;font-size:11px;font-weight:700;letter-spacing:.13em;text-transform:uppercase;color:var(--muted);margin-bottom:9px;}
+.evo-stage{border:1px solid var(--line);border-radius:var(--r-sm);overflow:hidden;background:#fff;}
+.evo-mid{display:flex;flex-direction:column;gap:10px;}
+.evo-arrow{font-size:34px;line-height:1;color:var(--rg-rose);font-weight:800;}
+.evo-note{font-size:14.5px;color:var(--ink-soft);}
+.evo-note b{color:var(--ink);}
+.logo-head{font-size:16px;margin-bottom:13px;}
+.logo-head span{font-weight:400;color:var(--muted);font-size:13px;}
+.logo-more-wrap{display:flex;align-items:center;gap:14px;margin:18px 0 4px;flex-wrap:wrap;}
+.more-btn{font-family:'Jost',sans-serif;font-size:13.5px;font-weight:600;border:1.5px solid var(--rg-rose);color:var(--rg-rose);background:var(--paper);border-radius:100px;padding:11px 22px;cursor:pointer;transition:all .16s;}
+.more-btn:hover{background:var(--rg-rose);color:#fff;transform:translateY(-2px);}
+.logo-count{font-size:12.5px;color:var(--muted);}
+@media(max-width:900px){.motif-grid{grid-template-columns:repeat(3,1fr);}.evolution{grid-template-columns:1fr;}}
+
+/* palette */
+.pal-tabs{display:flex;gap:9px;margin-bottom:20px;flex-wrap:wrap;}
+.pal-tab{
+  border:1.5px solid var(--line);background:var(--paper);border-radius:100px;
+  padding:8px 16px;font-size:13px;font-weight:600;cursor:pointer;color:var(--ink-soft);
+  display:flex;align-items:center;gap:8px;transition:all .15s;font-family:'Jost',sans-serif;
+}
+.pal-tab.on{border-color:var(--ink);color:var(--ink);}
+.pal-tab .mini{display:flex;}
+.pal-tab .mini i{width:11px;height:11px;border-radius:50%;display:block;margin-left:-3px;border:1.5px solid #fff;}
+.swatches{display:grid;grid-template-columns:repeat(5,1fr);gap:14px;margin-bottom:20px;}
+.swatch{border-radius:var(--r);overflow:hidden;border:1px solid var(--line);}
+.swatch .chip-color{height:108px;display:flex;align-items:flex-end;padding:10px;}
+.swatch .chip-color .hex{
+  font-size:11px;font-weight:600;background:rgba(255,255,255,.85);color:#222;
+  padding:3px 8px;border-radius:100px;font-family:'Space Grotesk',monospace;
+}
+.swatch .sw-meta{padding:11px 12px;}
+.swatch .sw-name{font-weight:700;font-size:14px;}
+.swatch .sw-role{font-size:11px;text-transform:uppercase;letter-spacing:.1em;color:var(--rg-rose);font-weight:600;}
+.swatch .sw-note{font-size:12px;color:var(--muted);margin-top:6px;line-height:1.45;}
+.pal-story{
+  background:var(--cream);border-radius:var(--r-sm);padding:17px 20px;font-size:14.5px;color:var(--ink-soft);
+}
+.pal-story b{color:var(--ink);}
+
+/* typography */
+.type-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-bottom:22px;}
+.type-card{border:1px solid var(--line);border-radius:var(--r);padding:24px;background:var(--cream);}
+.type-card .role{font-size:11px;text-transform:uppercase;letter-spacing:.14em;color:var(--rg-rose);font-weight:600;}
+.type-card .fname{font-size:20px;font-weight:700;margin:4px 0 14px;}
+.type-card .specimen-big{font-size:60px;line-height:1;}
+.type-card .specimen-sm{font-size:18px;margin-top:10px;}
+.design-cols{display:grid;grid-template-columns:1.4fr 1fr;gap:18px;}
+.tip-list{list-style:none;}
+.tip-list li{
+  padding:11px 0 11px 28px;position:relative;font-size:14.5px;color:var(--ink-soft);
+  border-bottom:1px solid var(--line-soft);
+}
+.tip-list li:last-child{border-bottom:none;}
+.tip-list li::before{
+  content:"";position:absolute;left:0;top:17px;width:13px;height:13px;border-radius:4px;
+  background:var(--rg-grad);
+}
+.pattern-card{border:1px solid var(--line);border-radius:var(--r);overflow:hidden;}
+.pattern-card .pat-stage{height:150px;}
+.pattern-card .pat-cap{padding:12px 15px;font-size:13px;color:var(--ink-soft);}
+.pattern-card .pat-cap b{display:block;color:var(--ink);font-size:14px;}
+
+/* social */
+.social-grid{display:grid;grid-template-columns:1fr 1fr;gap:22px;}
+.social-col h4{font-size:15px;margin-bottom:12px;display:flex;align-items:center;gap:8px;}
+.social-col .platform{font-size:11px;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:.1em;}
+.post-frame{border-radius:var(--r);overflow:hidden;box-shadow:var(--shadow);border:1px solid var(--line);}
+.caption{
+  background:var(--cream);border:1px solid var(--line);border-radius:var(--r-sm);
+  padding:15px 17px;margin-top:14px;font-size:13.5px;color:var(--ink-soft);
+}
+.caption .handle{font-weight:700;color:var(--ink);}
+.caption .tags{color:var(--rg-plum);font-weight:600;margin-top:6px;display:block;}
+
+/* poster */
+.poster-wrap{display:grid;grid-template-columns:1.1fr 1fr;gap:26px;align-items:start;}
+.poster-frame{border-radius:var(--r);overflow:hidden;box-shadow:var(--shadow-lg);border:1px solid var(--line);}
+.poster-notes h4{font-size:17px;margin-bottom:6px;}
+.poster-notes p{font-size:14px;color:var(--ink-soft);margin-bottom:14px;}
+
+/* mood board */
+.mood-grid{display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:128px;gap:12px;}
+.mood-tile{border-radius:var(--r-sm);overflow:hidden;border:1px solid var(--line);position:relative;display:flex;}
+.mood-tile.wide{grid-column:span 2;}
+.mood-tile.tall{grid-row:span 2;}
+.mood-kw{
+  flex-direction:column;align-items:flex-start;justify-content:flex-end;padding:14px;
+  background:var(--cream);
+}
+.mood-kw .kw-lab{font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--rg-rose);font-weight:700;}
+.mood-kw .kw-words{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px;}
+.mood-kw .kw-words span{background:#fff;border:1px solid var(--line);border-radius:100px;padding:3px 9px;font-size:11px;font-weight:600;}
+.mood-statement{
+  align-items:center;justify-content:center;text-align:center;padding:18px;
+  background:var(--ink);color:#fff;
+}
+.mood-statement p{font-family:'Playfair Display',serif;font-style:italic;font-size:16px;line-height:1.4;}
+.mood-look{flex-direction:column;justify-content:center;padding:16px;background:var(--rg-grad-soft);}
+.mood-look .ml-lab{font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--rg-plum);font-weight:700;}
+.mood-look p{font-size:13px;color:var(--ink-soft);margin-top:6px;}
+
+/* packaging */
+.pack-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;}
+.pack-card{border:1px solid var(--line);border-radius:var(--r);overflow:hidden;background:#fff;}
+.pack-stage{height:170px;display:grid;place-items:center;}
+.pack-card .pack-info{padding:16px 18px;}
+.pack-card .pack-info b{font-size:15px;}
+.pack-card .pack-info p{font-size:13px;color:var(--ink-soft);margin-top:5px;}
+
+/* forecast */
+.forecast-top{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:24px;}
+.stat{
+  border:1px solid var(--line);border-radius:var(--r);padding:20px;background:var(--cream);text-align:center;
+}
+.stat .stat-val{font-family:'Playfair Display',serif;font-size:32px;font-weight:800;}
+.stat .stat-val.grad{background:var(--rg-grad);-webkit-background-clip:text;background-clip:text;color:transparent;}
+.stat .stat-lab{font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.08em;margin-top:4px;}
+.chart-box{border:1px solid var(--line);border-radius:var(--r);padding:24px 24px 14px;background:#fff;margin-bottom:20px;}
+.chart-box h4{font-size:16px;margin-bottom:4px;}
+.chart-box .chart-sub{font-size:13px;color:var(--muted);margin-bottom:12px;}
+.method{
+  background:var(--cream);border-radius:var(--r-sm);padding:20px 24px;font-size:13.5px;color:var(--ink-soft);
+}
+.method h4{font-size:15px;margin-bottom:10px;color:var(--ink);}
+.method code{
+  font-family:'Space Grotesk',monospace;background:#fff;border:1px solid var(--line);
+  padding:2px 7px;border-radius:6px;font-size:12.5px;color:var(--rg-plum);
+}
+.method .formula{
+  background:#fff;border:1px solid var(--line);border-radius:8px;padding:12px 15px;margin:12px 0;
+  font-family:'Space Grotesk',monospace;font-size:12.5px;color:var(--ink);overflow-x:auto;
+}
+.disclaimer{
+  margin-top:14px;font-size:12px;color:var(--muted);font-style:italic;
+  border-top:1px dashed var(--line);padding-top:12px;
+}
+
+/* about */
+.about{background:var(--ink);color:#e9e6ef;}
+.about h2{color:#fff;}
+.about .section-head p{color:#b6b1c4;}
+.about-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;}
+.about-card{
+  background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.1);
+  border-radius:var(--r);padding:26px;
+}
+.about-card h3{color:#fff;font-size:19px;margin-bottom:8px;}
+.about-card p{font-size:14px;color:#b6b1c4;}
+.about-card .ac-ico{font-size:26px;margin-bottom:12px;}
+
+/* footer */
+.footer{background:#13121a;color:#8e8a9c;padding:46px 0 38px;text-align:center;}
+.footer .brand{justify-content:center;color:#fff;margin-bottom:14px;}
+.footer p{font-size:13.5px;max-width:540px;margin:0 auto 6px;}
+.footer .credit{color:#fff;font-weight:600;font-family:'Playfair Display',serif;font-size:15px;margin-top:14px;}
+.footer .fineprint{font-size:12px;color:#5d5a6b;margin-top:16px;}
+
+/* misc */
+.reveal{opacity:0;transform:translateY(24px);transition:opacity .6s ease,transform .6s ease;}
+.reveal.in{opacity:1;transform:none;}
+
+/* responsive */
+@media(max-width:900px){
+  .nav-links a:not(.nav-cta){display:none;}
+  .steps,.about-grid,.forecast-top{grid-template-columns:1fr;}
+  .style-grid,.aud-grid{grid-template-columns:repeat(2,1fr);}
+  .builder-body,.builder-foot{padding-left:24px;padding-right:24px;}
+  .biz-body{grid-template-columns:1fr;}
+  .logo-grid,.pack-grid,.swatches{grid-template-columns:1fr 1fr;}
+  .type-grid,.social-grid,.poster-wrap,.design-cols{grid-template-columns:1fr;}
+  .mood-grid{grid-template-columns:repeat(2,1fr);}
+  .res-card{padding:26px 22px;}
+}
+@media(max-width:520px){
+  .swatches,.logo-grid,.pack-grid{grid-template-columns:1fr 1fr;}
+  .hero{padding:56px 0 40px;}
+}
+
+/* print / save-as-pdf */
+@media print{
+  .nav,.hero,.how-sec,.builder,.about,.footer,.regen,.banner-actions,.pal-tabs{display:none!important;}
+  body{background:#fff;}
+  .results{display:block!important;}
+  .res-card{box-shadow:none;border:1px solid #ddd;page-break-inside:avoid;}
+  .result-banner{background:#1b1a22!important;-webkit-print-color-adjust:exact;print-color-adjust:exact;}
+  *{-webkit-print-color-adjust:exact;print-color-adjust:exact;}
+}
+</style>
+</head>
+<body>
+
+<!-- ============ NAV ============ -->
+<header class="nav">
+  <div class="wrap nav-inner">
+    <div class="brand"><span class="dot">R</span><span>Re<b>Glow</b></span></div>
+    <nav class="nav-links">
+      <a href="#how">How it works</a>
+      <a href="#create">Create</a>
+      <a href="#about">About</a>
+      <a href="#create" class="btn btn-primary nav-cta">Start a rebrand</a>
+    </nav>
+  </div>
+</header>
+
+<!-- ============ HERO ============ -->
+<section class="hero">
+  <div class="blob blob-1"></div>
+  <div class="blob blob-2"></div>
+  <div class="wrap hero-inner">
+    <span class="eyebrow">AI-powered beauty rebranding studio</span>
+    <h1>Give any beauty brand<br />a <span class="grad">whole new glow.</span></h1>
+    <p class="lede">Pick a brand, choose an aesthetic, and name a target audience. ReGlow instantly designs a full rebrand package — logo concepts, color palette, slogan, social posts, a magazine ad, a mood board, and a sales-growth forecast.</p>
+    <div class="hero-cta">
+      <a href="#create" class="btn btn-primary">Rebrand a brand &rarr;</a>
+      <a href="#how" class="btn btn-ghost">See how it works</a>
+    </div>
+    <p class="hero-note">No sign-up. No cost. Everything is generated right in your browser.</p>
+    <div class="hero-chips">
+      <div class="hero-chip"><span class="sw" style="background:#e94f7c"></span>Logo concepts</div>
+      <div class="hero-chip"><span class="sw" style="background:#6b3fa0"></span>Color palettes</div>
+      <div class="hero-chip"><span class="sw" style="background:#f6a97e"></span>Social posts</div>
+      <div class="hero-chip"><span class="sw" style="background:#3db7f2"></span>Magazine ad</div>
+      <div class="hero-chip"><span class="sw" style="background:#6e7f4e"></span>Mood board</div>
+      <div class="hero-chip"><span class="sw" style="background:#1b1a22"></span>Growth forecast</div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ HOW IT WORKS ============ -->
+<section class="section how-sec" id="how">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow">Three simple steps</span>
+      <h2>Rebranding, made interactive</h2>
+      <p>ReGlow turns the creative process designers use into something anyone can explore — and learn from along the way.</p>
+    </div>
+    <div class="steps">
+      <div class="step reveal">
+        <div class="step-num">1</div>
+        <h3>Choose your direction</h3>
+        <p>Enter a brand name, pick one of ten rebrand aesthetics, and select the audience you want to win over.</p>
+      </div>
+      <div class="step reveal">
+        <div class="step-num">2</div>
+        <h3>Generate the package</h3>
+        <p>ReGlow's design engine builds logos, a palette, typography, social content, a magazine ad and a mood board to match.</p>
+      </div>
+      <div class="step reveal">
+        <div class="step-num">3</div>
+        <h3>Explore &amp; customise</h3>
+        <p>Swap options, regenerate any section, and see a data-based forecast of how the rebrand could lift sales.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ BUILDER ============ -->
+<section class="section builder" id="create">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow">The rebrand studio</span>
+      <h2>Build your rebrand</h2>
+      <p>Make three quick choices. Add your business numbers if you'd like a sales forecast too.</p>
+    </div>
+    <div class="builder-card">
+      <div class="builder-body">
+        <div class="field">
+          <div class="field-label">
+            <span class="field-step">1</span>
+            <h3>Brand name</h3>
+            <span>The company you want to rebrand</span>
+          </div>
+          <input type="text" id="brandName" class="text-input" placeholder="e.g. Sephora, Glossier, or your own idea" maxlength="26" />
+        </div>
+        <div class="field">
+          <div class="field-label">
+            <span class="field-step">2</span>
+            <h3>Current logo</h3>
+            <span>What the logo features today — the rebrand will evolve it</span>
+          </div>
+          <div class="chip-grid motif-grid" id="motifGrid"></div>
+        </div>
+        <div class="field">
+          <div class="field-label">
+            <span class="field-step">3</span>
+            <h3>Rebrand aesthetic</h3>
+            <span>The new look and feel</span>
+          </div>
+          <div class="chip-grid style-grid" id="styleGrid"></div>
+        </div>
+        <div class="field">
+          <div class="field-label">
+            <span class="field-step">4</span>
+            <h3>Target audience</h3>
+            <span>Who the rebrand should speak to</span>
+          </div>
+          <div class="chip-grid aud-grid" id="audGrid"></div>
+        </div>
+        <div class="field">
+          <details class="biz">
+            <summary>
+              <span class="tw">＋</span> Add business numbers for a sales-growth forecast
+              <span class="opt">Optional</span>
+            </summary>
+            <div class="biz-body">
+              <div class="biz-field">
+                <label for="curRev">Current annual revenue (USD)</label>
+                <input type="number" id="curRev" class="text-input" placeholder="500000" min="0" />
+              </div>
+              <div class="biz-field">
+                <label for="curMkt">Annual marketing spend (USD)</label>
+                <input type="number" id="curMkt" class="text-input" placeholder="75000" min="0" />
+              </div>
+              <div class="biz-field">
+                <label for="compLevel">Competitive landscape</label>
+                <select id="compLevel" class="text-input">
+                  <option value="low">Low — few direct rivals</option>
+                  <option value="med" selected>Medium — a busy market</option>
+                  <option value="high">High — very crowded market</option>
+                </select>
+              </div>
+              <p class="biz-hint">Leave blank to see the forecast with sample figures you can replace later.</p>
+            </div>
+          </details>
+        </div>
+      </div>
+      <div class="builder-foot">
+        <div class="picked" id="pickedSummary">Pick a style and audience to begin.</div>
+        <button class="btn btn-primary" id="generateBtn">Generate rebrand package &rarr;</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ RESULTS ============ -->
+<section class="section results" id="results">
+  <div class="wrap" id="resultsContent"></div>
+</section>
+
+<!-- ============ ABOUT ============ -->
+<section class="section about" id="about">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow">About this project</span>
+      <h2>Where creativity meets technology</h2>
+      <p>ReGlow began as a school assignment to rebrand one makeup company — and grew into a tool that can rebrand any beauty brand.</p>
+    </div>
+    <div class="about-grid">
+      <div class="about-card reveal">
+        <div class="ac-ico">🎨</div>
+        <h3>Built on design research</h3>
+        <p>Every aesthetic is backed by real branding principles — colour psychology, typographic pairing, and visual hierarchy — drawn from how professional studios work.</p>
+      </div>
+      <div class="about-card reveal">
+        <div class="ac-ico">⚙️</div>
+        <h3>A curated design engine</h3>
+        <p>Instead of a paid AI service, ReGlow uses a hand-built library of palettes, fonts, slogans and layouts, combined intelligently to fit each style-and-audience pairing.</p>
+      </div>
+      <div class="about-card reveal">
+        <div class="ac-ico">📊</div>
+        <h3>A transparent forecast</h3>
+        <p>The growth projection is a clear, explained model — not a black box. It uses published research on rebranding uplift, marketing spend and competition.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FOOTER ============ -->
+<footer class="footer">
+  <div class="wrap">
+    <div class="brand"><span class="dot">R</span><span>Re<b>Glow</b></span></div>
+    <p>An interactive rebranding studio that combines graphic design, logo redesign, marketing and technology into one creative experience.</p>
+    <p class="credit">Created by Riddhi Singh &middot; 10th Grade &middot; TMSA Apex, NC</p>
+    <p class="fineprint">ReGlow is a student project for educational purposes. Generated brands, slogans and forecasts are illustrative concepts, not professional business advice.</p>
+  </div>
+</footer>
+
+<!-- ============ LOADER ============ -->
+<div class="loader" id="loader">
+  <div class="loader-ring"></div>
+  <div class="loader-msg" id="loaderMsg">Designing your rebrand…</div>
+</div>
+
+<script>
+"use strict";
+
+/* ============================================================
+   DATA LIBRARIES
+   Curated design knowledge: 10 rebrand aesthetics + 5 audiences.
+   Every style holds palettes, fonts, slogans, mood and packaging
+   ideas. The engine combines these with the audience to build a
+   tailored rebrand package.
+   ============================================================ */
+
+var STYLES = {
+
+  classy: {
+    label:"Classy", emoji:"🤍",
+    blurb:"Timeless, elegant, understated",
+    fonts:{display:"Cormorant Garamond", displayCss:"'Cormorant Garamond',serif", body:"Jost", bodyCss:"'Jost',sans-serif",
+      pairNote:"A light, high-class serif paired with a calm geometric sans — refined, never shouty."},
+    logo:{shape:"ring", case:"title", weight:500, track:6},
+    pattern:"lines",
+    palettes:[
+      {name:"Ivory & Gilt",
+        story:"Soft gold and warm charcoal give instant heritage, while ivory keeps everything light and expensive-feeling. A dusty blush adds just enough warmth so the brand reads elegant, not cold.",
+        colors:[
+          {hex:"#C9A24B",name:"Soft Gold",role:"primary"},
+          {hex:"#3A3530",name:"Warm Charcoal",role:"secondary"},
+          {hex:"#D8A7A0",name:"Dusty Blush",role:"accent"},
+          {hex:"#F4EFE7",name:"Ivory",role:"surface"},
+          {hex:"#1F1B16",name:"Espresso Ink",role:"ink"}]},
+      {name:"Pearl & Slate",
+        story:"A muted slate-sage anchors the palette in calm sophistication. Taupe and rose-pearl keep it human and inviting, so the brand feels poised rather than distant.",
+        colors:[
+          {hex:"#6E7A78",name:"Slate Sage",role:"primary"},
+          {hex:"#B9A88F",name:"Taupe",role:"secondary"},
+          {hex:"#E6C9C0",name:"Rose Pearl",role:"accent"},
+          {hex:"#F6F4F0",name:"Pearl",role:"surface"},
+          {hex:"#26282A",name:"Slate Ink",role:"ink"}]}],
+    slogans:["Timeless, by design.","Elegance, made effortless.","Beauty that never dates.","Quietly unforgettable.","The art of looking like yourself.","Refined. Reimagined.","Grace, in every detail.","Understated. Unmistakable."],
+    traits:["poised","refined","quietly confident","timeless"],
+    styleLine:"It doesn't chase trends — it outlasts them.",
+    mood:{keywords:["editorial","heirloom","matte ivory","fine jewellery","still light","linen"],
+      makeup:"Soft, polished skin with a satin finish, a neutral lip and barely-there definition — the 'expensive face' look.",
+      statement:"Beauty you don't have to explain.",
+      texture:"Brushed matte paper with a faint gold foil line"},
+    packaging:[
+      {name:"Embossed monogram case",desc:"Matte cream board box with a blind-embossed monogram and a single gold-foil rule."},
+      {name:"Weighted frosted glass",desc:"Frosted glass jars with a slim metal collar — quietly premium in the hand."},
+      {name:"Tissue & seal",desc:"Ivory tissue wrap closed with a printed wax-style seal for an unboxing ritual."}],
+    layout:["Use wide margins and lots of negative space — let the page breathe.","Set headlines in the serif; keep body copy small and in the sans.","Limit yourself to two type sizes and one accent colour per layout."],
+    social:{hashtags:["#TimelessBeauty","#QuietLuxury","#TheClassicEdit","#EffortlessElegance"]},
+    best:["luxury","pros"], weak:["teens"]
+  },
+
+  luxury: {
+    label:"Luxury", emoji:"👑",
+    blurb:"Opulent, premium, exclusive",
+    fonts:{display:"Playfair Display", displayCss:"'Playfair Display',serif", body:"Jost", bodyCss:"'Jost',sans-serif",
+      pairNote:"A high-contrast display serif signals heritage and craft; a clean sans keeps details legible."},
+    logo:{shape:"badge", case:"upper", weight:600, track:10},
+    pattern:"diamond",
+    palettes:[
+      {name:"Noir & Gold",
+        story:"Deep gold against true noir is the universal shorthand for prestige. Oxblood adds depth and drama, while champagne keeps the brand from feeling heavy.",
+        colors:[
+          {hex:"#B98B2E",name:"Deep Gold",role:"primary"},
+          {hex:"#1A1714",name:"Noir",role:"secondary"},
+          {hex:"#7A2233",name:"Oxblood",role:"accent"},
+          {hex:"#ECE4D6",name:"Champagne",role:"surface"},
+          {hex:"#100E0C",name:"Onyx Ink",role:"ink"}]},
+      {name:"Champagne Atelier",
+        story:"A deep plum brings creativity and richness; antique gold and mauve soften it into something jewel-like and collectable rather than cold.",
+        colors:[
+          {hex:"#3C2E4A",name:"Deep Plum",role:"primary"},
+          {hex:"#C9A86A",name:"Antique Gold",role:"secondary"},
+          {hex:"#9C6B7E",name:"Mauve",role:"accent"},
+          {hex:"#EFE7DA",name:"Champagne",role:"surface"},
+          {hex:"#1B1620",name:"Plum Ink",role:"ink"}]}],
+    slogans:["The art of indulgence.","Beauty, perfected.","Where luxury meets skin.","Crafted for the few.","Opulence, bottled.","Nothing less than extraordinary.","A standard of one.","Indulge the extraordinary."],
+    traits:["opulent","exclusive","meticulous","aspirational"],
+    styleLine:"Every detail signals that this is the finest version of beauty money can buy.",
+    mood:{keywords:["gold leaf","velvet","marble","atelier","candlelight","couture"],
+      makeup:"A flawless luminous base, sculpted cheekbones and a deep statement lip — red-carpet ready.",
+      statement:"Some things are worth the indulgence.",
+      texture:"Polished marble veined with warm gold"},
+    packaging:[
+      {name:"Magnetic-close keepsake box",desc:"Heavy rigid box with a magnetic lid, foil-stamped logo and a velvet-lined tray."},
+      {name:"Faceted glass with metal cap",desc:"Weighted, faceted glass that catches the light, finished with a solid metal cap."},
+      {name:"Refillable gold core",desc:"A reusable gilded outer case with replaceable inserts — luxury that lasts."}],
+    layout:["Centre the logo and give it room — symmetry reads as prestige.","Use gold or metallic only as an accent, never as a background.","Pair large editorial imagery with small, precise type."],
+    social:{hashtags:["#LuxuryBeauty","#TheArtOfIndulgence","#CraftedNotMade","#QuietOpulence"]},
+    best:["luxury"], weak:["teens","eco"]
+  },
+
+  pop: {
+    label:"Pop", emoji:"🎉",
+    blurb:"Playful, vibrant, full of energy",
+    fonts:{display:"Fredoka", displayCss:"'Fredoka',sans-serif", body:"Poppins", bodyCss:"'Poppins',sans-serif",
+      pairNote:"A chunky rounded display feels fun and friendly; Poppins keeps body copy bright and readable."},
+    logo:{shape:"squircle", case:"title", weight:700, track:0},
+    pattern:"confetti",
+    palettes:[
+      {name:"Sugar Rush",
+        story:"Hot pink, electric blue and sunny yellow are pure energy. Together they feel like a sweet shop — instantly fun, social and impossible to scroll past.",
+        colors:[
+          {hex:"#FF4D8D",name:"Hot Pink",role:"primary"},
+          {hex:"#3DB7F2",name:"Electric Blue",role:"secondary"},
+          {hex:"#FFD23F",name:"Sunny Yellow",role:"accent"},
+          {hex:"#FFF3F7",name:"Cotton",role:"surface"},
+          {hex:"#2A2438",name:"Grape Ink",role:"ink"}]},
+      {name:"Neon Candy",
+        story:"Electric violet leads with playful confidence, tangerine adds warmth and a mint pop keeps the palette feeling fresh and a little unexpected.",
+        colors:[
+          {hex:"#A24DFF",name:"Electric Violet",role:"primary"},
+          {hex:"#FF7A3D",name:"Tangerine",role:"secondary"},
+          {hex:"#36E0B0",name:"Mint Pop",role:"accent"},
+          {hex:"#FBF2FF",name:"Frosting",role:"surface"},
+          {hex:"#241B33",name:"Berry Ink",role:"ink"}]}],
+    slogans:["Color outside the lines.","Loud, proud, and totally you.","Beauty with the volume up.","Serving looks, all day.","Play. Pop. Repeat.","Your face, your playground.","Too fun to fade.","Bright ideas, bold faces."],
+    traits:["playful","vibrant","fearless","fun"],
+    styleLine:"It treats makeup as a game everyone is invited to play.",
+    mood:{keywords:["sticker art","jelly gloss","arcade","bubblegum","Y2K","color blocking"],
+      makeup:"Glossy lips, candy-coloured eyeshadow, graphic liner and a face full of playful colour.",
+      statement:"Rules are boring. Colour is not.",
+      texture:"Glossy jelly with a bouncy candy shine"},
+    packaging:[
+      {name:"Squeezy gloss tubes",desc:"Soft, rounded tubes in clashing brights — fun to hold and fun to photograph."},
+      {name:"Sticker-bomb cartons",desc:"Boxes covered in playful illustrated stickers so every product feels collectable."},
+      {name:"Mix-and-match pods",desc:"Snap-together colour pods that let fans build their own kit."}],
+    layout:["Use big, rounded shapes and overlap them with confidence.","Mix two or three brights — pop design isn't shy.","Keep type chunky and set headlines large."],
+    social:{hashtags:["#PopBeauty","#ColorOutsideTheLines","#MakeupIsFun","#SwatchParty"]},
+    best:["teens","youngadults"], weak:["luxury","pros"]
+  },
+
+  minimalist: {
+    label:"Minimalist", emoji:"◻️",
+    blurb:"Clean, calm, essential",
+    fonts:{display:"Jost", displayCss:"'Jost',sans-serif", body:"Jost", bodyCss:"'Jost',sans-serif",
+      pairNote:"One typeface, used at different weights and sizes — restraint is the whole point."},
+    logo:{shape:"none", case:"lower", weight:400, track:14},
+    pattern:"grid",
+    palettes:[
+      {name:"Greige Calm",
+        story:"A soft near-black and warm greige do almost all the work. A single terracotta accent gives the brand one quiet moment of warmth — proof that less can still feel considered.",
+        colors:[
+          {hex:"#2D2A26",name:"Soft Black",role:"primary"},
+          {hex:"#B7AFA3",name:"Greige",role:"secondary"},
+          {hex:"#C7754F",name:"Terracotta",role:"accent"},
+          {hex:"#F5F3EF",name:"Paper",role:"surface"},
+          {hex:"#201E1B",name:"Charcoal Ink",role:"ink"}]},
+      {name:"Cool Stone",
+        story:"Graphite and stone-grey create a calm, architectural feel. A muted sage accent keeps it from feeling clinical — modern, but still alive.",
+        colors:[
+          {hex:"#4A4E52",name:"Graphite",role:"primary"},
+          {hex:"#C4C7C9",name:"Stone",role:"secondary"},
+          {hex:"#7E8C7A",name:"Sage",role:"accent"},
+          {hex:"#F4F4F2",name:"Cloud",role:"surface"},
+          {hex:"#1E2022",name:"Slate Ink",role:"ink"}]}],
+    slogans:["Less, beautifully.","Everything you need. Nothing you don't.","Beauty, simplified.","The essentials, perfected.","Quiet beauty, loud confidence.","Strip it back. Stand out.","Simple is the new stunning.","Designed to disappear into you."],
+    traits:["calm","intentional","clean","modern"],
+    styleLine:"It earns attention by removing everything that isn't essential.",
+    mood:{keywords:["negative space","concrete","soft daylight","monochrome","clean girl","quiet"],
+      makeup:"A 'your skin but better' base, groomed brows, a sheer lip — the effortless, no-makeup look.",
+      statement:"The beauty is in what's left out.",
+      texture:"Smooth uncoated paper in a single warm grey"},
+    packaging:[
+      {name:"Label-only bottles",desc:"Clear or frosted bottles with a single small label — the product is the design."},
+      {name:"Mono-colour cartons",desc:"One-colour boxes with tiny type, set low on the panel for calm balance."},
+      {name:"Refill-first system",desc:"A keep-forever outer vessel with simple paper refill pouches."}],
+    layout:["Choose one accent colour and use it sparingly.","Align everything to a strict grid — invisible structure.","Let empty space carry as much weight as the type."],
+    social:{hashtags:["#MinimalBeauty","#LessIsMore","#CleanGirl","#TheEssentials"]},
+    best:["youngadults","pros"], weak:[]
+  },
+
+  futuristic: {
+    label:"Futuristic", emoji:"🛸",
+    blurb:"Sleek, high-tech, forward",
+    fonts:{display:"Space Grotesk", displayCss:"'Space Grotesk',sans-serif", body:"Space Grotesk", bodyCss:"'Space Grotesk',sans-serif",
+      pairNote:"A precise, slightly technical sans used throughout — clean enough for a science brand."},
+    logo:{shape:"hex", case:"upper", weight:600, track:8},
+    pattern:"scan",
+    palettes:[
+      {name:"Neon Circuit",
+        story:"A confident violet leads, with electric cyan and magenta as charged accents. Against near-black, the palette feels like a lab and a nightclub at once — innovative and a little futuristic.",
+        colors:[
+          {hex:"#6B3BE0",name:"Ultra Violet",role:"primary"},
+          {hex:"#16E0E0",name:"Laser Cyan",role:"secondary"},
+          {hex:"#FF3D9A",name:"Signal Magenta",role:"accent"},
+          {hex:"#ECEBF5",name:"Vapor",role:"surface"},
+          {hex:"#0E0B1A",name:"Void Ink",role:"ink"}]},
+      {name:"Chrome Dusk",
+        story:"Steel navy and chrome-grey feel engineered and precise. A mint-laser accent injects energy, suggesting science that's still beautiful.",
+        colors:[
+          {hex:"#2E3A59",name:"Steel Navy",role:"primary"},
+          {hex:"#9AA7C7",name:"Chrome",role:"secondary"},
+          {hex:"#45F0C8",name:"Mint Laser",role:"accent"},
+          {hex:"#EAECF2",name:"Ion White",role:"surface"},
+          {hex:"#0B0E16",name:"Carbon Ink",role:"ink"}]}],
+    slogans:["Beauty, engineered.","The next layer of you.","Skin, upgraded.","Tomorrow's beauty, today.","Designed for what's next.","Where beauty meets technology.","The future fits your face.","Reprogram your glow."],
+    traits:["innovative","sleek","precise","forward-looking"],
+    styleLine:"It positions beauty as technology you wear.",
+    mood:{keywords:["holographic","lab-grade","chrome","gradient mesh","interface","precision"],
+      makeup:"Glass skin, metallic and holographic finishes, sharp graphic liner and a chrome lip.",
+      statement:"Beauty, but make it the future.",
+      texture:"Iridescent holographic foil that shifts in the light"},
+    packaging:[
+      {name:"Capsule dispensers",desc:"Airless capsule packaging with a precise click-dose mechanism — feels lab-grade."},
+      {name:"Holographic sleeves",desc:"Iridescent outer sleeves that shift colour as they move."},
+      {name:"Modular tech tray",desc:"A magnetic tray system that docks products like devices."}],
+    layout:["Use gradient meshes and thin geometric lines as graphic devices.","Set type tight, in all caps, with generous letter-spacing.","Work on dark backgrounds so accent colours glow."],
+    social:{hashtags:["#FutureBeauty","#BeautyTech","#GlassSkin","#NextLayer"]},
+    best:["youngadults"], weak:["pros"]
+  },
+
+  vintage: {
+    label:"Vintage", emoji:"📻",
+    blurb:"Nostalgic, warm, retro charm",
+    fonts:{display:"DM Serif Display", displayCss:"'DM Serif Display',serif", body:"Poppins", bodyCss:"'Poppins',sans-serif",
+      pairNote:"A characterful retro serif for headlines, with a friendly modern sans so it never feels dusty."},
+    logo:{shape:"badge", case:"upper", weight:400, track:4},
+    pattern:"sunburst",
+    palettes:[
+      {name:"Sunbaked",
+        story:"Terracotta, sage and mustard recall 1970s packaging and warm afternoons. The cream base ages the palette gently, so it feels nostalgic rather than loud.",
+        colors:[
+          {hex:"#C26A3D",name:"Terracotta",role:"primary"},
+          {hex:"#4E6A5A",name:"Sage",role:"secondary"},
+          {hex:"#E3B23C",name:"Mustard",role:"accent"},
+          {hex:"#F2E6D2",name:"Aged Cream",role:"surface"},
+          {hex:"#2E2218",name:"Cocoa Ink",role:"ink"}]},
+      {name:"Faded Postcard",
+        story:"A dusty teal and warm rust feel like a sun-faded photograph. Wheat keeps everything soft, giving the brand a gentle, well-travelled story.",
+        colors:[
+          {hex:"#7D9A93",name:"Dusty Teal",role:"primary"},
+          {hex:"#B5552F",name:"Rust",role:"secondary"},
+          {hex:"#E4C77E",name:"Wheat",role:"accent"},
+          {hex:"#EFE4D1",name:"Faded Linen",role:"surface"},
+          {hex:"#2A241C",name:"Sepia Ink",role:"ink"}]}],
+    slogans:["Made the way it used to be.","A little nostalgia, beautifully bottled.","Old soul. New glow.","Beauty with a story.","Timeworn. Timeless.","From another era, for yours.","Classic never went out of style.","Vintage charm, modern skin."],
+    traits:["nostalgic","warm","characterful","crafted"],
+    styleLine:"It borrows the charm of the past without ever feeling dated.",
+    mood:{keywords:["apothecary","retro labels","amber glass","film grain","kraft paper","heritage"],
+      makeup:"A warm matte base, soft rosy cheeks, a classic red lip and fluttery lashes — old-Hollywood softness.",
+      statement:"Everything old is beautiful again.",
+      texture:"Kraft paper with a faintly faded, sun-bleached print"},
+    packaging:[
+      {name:"Amber apothecary jars",desc:"Amber glass with a typewriter-style label — looks like a treasured find."},
+      {name:"Illustrated tins",desc:"Retro illustrated tins that customers keep long after the product is gone."},
+      {name:"Kraft & string",desc:"Recycled kraft cartons tied with string and a stamped logo."}],
+    layout:["Frame layouts with borders, banners and badges.","Use illustration over photography wherever you can.","Pick a warm, aged paper tone instead of pure white."],
+    social:{hashtags:["#VintageBeauty","#RetroGlow","#OldSoulNewGlow","#HeritageBrand"]},
+    best:["youngadults","eco"], weak:["teens"]
+  },
+
+  edgy: {
+    label:"Edgy", emoji:"🖤",
+    blurb:"Bold, rebellious, high-contrast",
+    fonts:{display:"Anton", displayCss:"'Anton',sans-serif", body:"Jost", bodyCss:"'Jost',sans-serif",
+      pairNote:"A heavy condensed display hits hard; a neutral sans keeps the small print sharp and clean."},
+    logo:{shape:"square", case:"upper", weight:400, track:2},
+    pattern:"stripes",
+    palettes:[
+      {name:"Hard Contrast",
+        story:"Pure black and white set up maximum tension, and a single blood-red does the talking. It's a palette built to feel confrontational and impossible to ignore.",
+        colors:[
+          {hex:"#E5202E",name:"Blood Red",role:"primary"},
+          {hex:"#111111",name:"True Black",role:"secondary"},
+          {hex:"#EDEDED",name:"Stark White",role:"accent"},
+          {hex:"#F1F1F1",name:"Concrete",role:"surface"},
+          {hex:"#0A0A0A",name:"Pitch Ink",role:"ink"}]},
+      {name:"Acid Noir",
+        story:"Acid lime against black is unexpected and a little dangerous. A burnt orange-red accent adds heat — a palette for a brand that wants to provoke.",
+        colors:[
+          {hex:"#C6F542",name:"Acid Lime",role:"primary"},
+          {hex:"#161616",name:"Coal",role:"secondary"},
+          {hex:"#FF4D00",name:"Burnt Orange",role:"accent"},
+          {hex:"#ECECEC",name:"Bone",role:"surface"},
+          {hex:"#050505",name:"Black Ink",role:"ink"}]}],
+    slogans:["Not for everyone.","Break the face rules.","Beauty with an attitude.","Wear it like you mean it.","For faces that talk back.","No apologies. Just impact.","Bold is the baseline.","Rules are for other brands."],
+    traits:["bold","rebellious","unapologetic","magnetic"],
+    styleLine:"It rewards people who would rather stand out than fit in.",
+    mood:{keywords:["punk zine","matte black","graffiti","high flash","leather","grunge"],
+      makeup:"Smudged smoky eyes, a dark or black lip, sharp contour and a hard graphic liner.",
+      statement:"Made for the ones who don't blend in.",
+      texture:"Matte black rubber with a hard photographic flash"},
+    packaging:[
+      {name:"Matte black blackout",desc:"Soft-touch matte black with the logo blind-debossed — almost hidden."},
+      {name:"Industrial type cartons",desc:"Stark white boxes with oversized stencil type and a single red mark."},
+      {name:"Tamper-tape seal",desc:"Boxes sealed with bold branded tape, like a statement crossed across the lid."}],
+    layout:["Crop type and images right to the edge — even off the edge.","Use only black, white and one violent accent.","Set headlines huge and tight; let them feel uncomfortable."],
+    social:{hashtags:["#EdgyBeauty","#BreakTheRules","#NotForEveryone","#BoldFace"]},
+    best:["teens","youngadults"], weak:["pros","luxury"]
+  },
+
+  softgirl: {
+    label:"Soft Girl", emoji:"🌸",
+    blurb:"Sweet, dreamy, gentle",
+    fonts:{display:"Quicksand", displayCss:"'Quicksand',sans-serif", body:"Quicksand", bodyCss:"'Quicksand',sans-serif",
+      pairNote:"A single rounded, friendly typeface keeps everything feeling soft, gentle and approachable."},
+    logo:{shape:"blob", case:"lower", weight:600, track:1},
+    pattern:"hearts",
+    palettes:[
+      {name:"Cloud Candy",
+        story:"Pastel pink and periwinkle feel like a sky at sunrise. A warm peach accent stops it becoming too cool, so the brand feels sweet, gentle and reassuring.",
+        colors:[
+          {hex:"#F4A7C4",name:"Pastel Pink",role:"primary"},
+          {hex:"#B8C7F0",name:"Periwinkle",role:"secondary"},
+          {hex:"#F7D9A8",name:"Soft Peach",role:"accent"},
+          {hex:"#FDF2F6",name:"Cloud",role:"surface"},
+          {hex:"#4A3F48",name:"Cocoa Mauve",role:"ink"}]},
+      {name:"Lavender Dream",
+        story:"Lavender carries calm and a little magic; an aqua mist keeps it fresh and a rose accent adds gentle warmth — a palette built to feel like a soft place to land.",
+        colors:[
+          {hex:"#C9B6E8",name:"Lavender",role:"primary"},
+          {hex:"#A8D8DA",name:"Aqua Mist",role:"secondary"},
+          {hex:"#F6C6D4",name:"Petal Rose",role:"accent"},
+          {hex:"#F7F2FB",name:"Moonlight",role:"surface"},
+          {hex:"#4C4357",name:"Plum Grey Ink",role:"ink"}]}],
+    slogans:["Soft never looked so good.","Your softest era.","Sweet on the surface, strong underneath.","Gentle by design.","Beauty, but make it dreamy.","Pretty in every pastel.","Soft skin, soft heart.","Glow gently."],
+    traits:["gentle","dreamy","sweet","reassuring"],
+    styleLine:"It makes beauty feel like a soft place to land.",
+    mood:{keywords:["cotton clouds","pearl shimmer","fairy lights","pressed flowers","plush","day-dream"],
+      makeup:"Dewy skin, blushed cheeks and nose, glossy soft-pink lips and a touch of shimmer.",
+      statement:"Be soft. It's a strength.",
+      texture:"Plush brushed velvet in a powder-pastel tone"},
+    packaging:[
+      {name:"Rounded pastel pots",desc:"Soft, pebble-shaped pots in pastel gradients — gentle in the hand."},
+      {name:"Cloud-shaped cartons",desc:"Boxes with rounded corners and a soft cloud illustration motif."},
+      {name:"Pearl-finish tubes",desc:"Tubes with a subtle pearl shimmer that catches the light softly."}],
+    layout:["Round every corner — nothing sharp.","Use pastel gradients and soft drop shadows.","Keep type lowercase, light and friendly."],
+    social:{hashtags:["#SoftGirlEra","#PastelBeauty","#SoftAesthetic","#DreamyGlow"]},
+    best:["teens","youngadults"], weak:["pros","luxury"]
+  },
+
+  bold: {
+    label:"Bold", emoji:"⚡",
+    blurb:"Confident, loud, expressive",
+    fonts:{display:"Archivo Black", displayCss:"'Archivo Black',sans-serif", body:"Poppins", bodyCss:"'Poppins',sans-serif",
+      pairNote:"A super-heavy sans for maximum impact, balanced by Poppins so paragraphs stay readable."},
+    logo:{shape:"square", case:"upper", weight:400, track:0},
+    pattern:"dots",
+    palettes:[
+      {name:"High Voltage",
+        story:"Cobalt, crimson and marigold are primary-bright and full of confidence. Used together they create high energy and demand a second look.",
+        colors:[
+          {hex:"#1F4FE0",name:"Cobalt",role:"primary"},
+          {hex:"#E5102E",name:"Crimson",role:"secondary"},
+          {hex:"#FFC400",name:"Marigold",role:"accent"},
+          {hex:"#F4F2EC",name:"Bright White",role:"surface"},
+          {hex:"#121214",name:"Jet Ink",role:"ink"}]},
+      {name:"Heatwave",
+        story:"A blazing orange leads with warmth and energy, grounded by a deep navy so it feels confident rather than chaotic. Yellow adds the final spark.",
+        colors:[
+          {hex:"#FF5A00",name:"Blaze Orange",role:"primary"},
+          {hex:"#1A1F71",name:"Deep Navy",role:"secondary"},
+          {hex:"#FFD500",name:"Bright Yellow",role:"accent"},
+          {hex:"#FBF3E8",name:"Warm White",role:"surface"},
+          {hex:"#16161A",name:"Ink Black",role:"ink"}]}],
+    slogans:["Make them look.","Beauty with volume.","Go loud or go home.","Turn every head.","Confidence you can wear.","Big energy, bright face.","Be impossible to ignore.","Colour with conviction."],
+    traits:["confident","expressive","energetic","striking"],
+    styleLine:"It is designed to be seen from clear across the room.",
+    mood:{keywords:["color block","poster art","high contrast","statement","megaphone","spotlight"],
+      makeup:"A bright statement lip or eye, clean glowing skin and one fearless pop of pigment.",
+      statement:"Quiet wasn't really your colour.",
+      texture:"Flat, saturated poster colour with crisp hard edges"},
+    packaging:[
+      {name:"Colour-block boxes",desc:"Big flat blocks of clashing colour with the name set huge across the front."},
+      {name:"Oversized-type tubes",desc:"Tubes where the product name wraps around in giant letters."},
+      {name:"Statement display tray",desc:"In-store trays designed to look like a bright poster on the shelf."}],
+    layout:["Set type as large as the space allows — then larger.","Block colours flat; avoid gradients.","Use strong contrast so every element shouts."],
+    social:{hashtags:["#BoldBeauty","#MakeThemLook","#StatementFace","#TurnHeads"]},
+    best:["teens","youngadults"], weak:["pros"]
+  },
+
+  natural: {
+    label:"Natural", emoji:"🌿",
+    blurb:"Organic, earthy, honest",
+    fonts:{display:"Cormorant Garamond", displayCss:"'Cormorant Garamond',serif", body:"Jost", bodyCss:"'Jost',sans-serif",
+      pairNote:"A gentle, organic serif paired with an honest, unfussy sans — calm and trustworthy."},
+    logo:{shape:"leaf", case:"title", weight:500, track:3},
+    pattern:"leaves",
+    palettes:[
+      {name:"Botanical",
+        story:"Olive-sage, clay and oat are taken straight from the natural world. The palette signals health, calm and honesty — exactly what a clean-beauty brand needs.",
+        colors:[
+          {hex:"#6E7F4E",name:"Olive Sage",role:"primary"},
+          {hex:"#B98E5E",name:"Warm Clay",role:"secondary"},
+          {hex:"#D8C7A1",name:"Oat",role:"accent"},
+          {hex:"#F2EEE2",name:"Linen",role:"surface"},
+          {hex:"#2C2A20",name:"Bark Ink",role:"ink"}]},
+      {name:"Clay & Cream",
+        story:"A soft clay-rose paired with eucalyptus feels gentle and grounded. Sand keeps it warm — a palette that reassures shoppers the brand is kind to skin and earth.",
+        colors:[
+          {hex:"#A8674A",name:"Clay Rose",role:"primary"},
+          {hex:"#7C8B6B",name:"Eucalyptus",role:"secondary"},
+          {hex:"#E0CBA8",name:"Sand",role:"accent"},
+          {hex:"#F3EEE3",name:"Cream",role:"surface"},
+          {hex:"#2A261F",name:"Soil Ink",role:"ink"}]}],
+    slogans:["Beauty, the way nature intended.","Real ingredients. Real you.","Rooted in good.","Less chemistry, more you.","Earth-made beauty.","Bare, but better.","Kind to skin. Kind to earth.","Grown, not engineered."],
+    traits:["honest","grounded","wholesome","conscious"],
+    styleLine:"It builds trust by being transparent about exactly what's inside.",
+    mood:{keywords:["pressed botanicals","raw clay","morning light","recycled paper","linen","stillness"],
+      makeup:"A fresh, breathable base, soft sun-warmed cheeks and a tinted balm — healthy and undone.",
+      statement:"Good for your skin. Good for the earth.",
+      texture:"Hand-made recycled paper with embedded plant fibres"},
+    packaging:[
+      {name:"Refillable glass & aluminium",desc:"Durable glass and aluminium vessels with low-waste paper refills."},
+      {name:"Seed-paper cartons",desc:"Plantable cartons printed with soy ink that grow into wildflowers."},
+      {name:"Botanical illustration labels",desc:"Hand-drawn plant labels that show the key natural ingredients."}],
+    layout:["Use uncoated, recycled-feel textures and earthy tones.","Add hand-drawn botanical illustration as a signature.","Keep ingredient information visible and honest."],
+    social:{hashtags:["#CleanBeauty","#NaturalGlow","#KindToSkin","#ConsciousBeauty"]},
+    best:["eco","youngadults","pros"], weak:["teens"]
+  }
+};
+
+var STYLE_ORDER = ["classy","luxury","pop","minimalist","futuristic","vintage","edgy","softgirl","bold","natural"];
+
+var AUDIENCES = {
+  teens:{ id:"teens", label:"Teenagers", emoji:"🎒",
+    blurb:"Trend-led, social-first",
+    line:"It speaks the language of a teenage audience — fast, social and built to be shared on TikTok and Instagram.",
+    price:"Accessible price point, around $8–$22",
+    channels:"TikTok, Instagram Reels and YouTube Shorts",
+    note:"affordability, trends and shareable moments" },
+  youngadults:{ id:"youngadults", label:"Young Adults", emoji:"🎓",
+    blurb:"Aspirational but practical",
+    line:"It targets young adults who want products that feel premium without the premium price.",
+    price:"Mid-market price point, around $14–$38",
+    channels:"Instagram, TikTok and Pinterest",
+    note:"quality, value and a look that feels elevated" },
+  luxury:{ id:"luxury", label:"Luxury Consumers", emoji:"💎",
+    blurb:"Premium, quality-driven",
+    line:"It is positioned for luxury consumers who treat beauty as an investment in themselves.",
+    price:"Premium price point, around $45–$160",
+    channels:"Instagram, editorial print and in-store experiences",
+    note:"craftsmanship, exclusivity and a sense of occasion" },
+  eco:{ id:"eco", label:"Eco-Conscious Shoppers", emoji:"♻️",
+    blurb:"Sustainability-focused",
+    line:"It is built for eco-conscious shoppers who read every label and expect honesty.",
+    price:"Considered mid-market price point, around $16–$44",
+    channels:"Instagram, a brand journal and refill programmes",
+    note:"sustainability, transparency and refillable design" },
+  pros:{ id:"pros", label:"Working Professionals", emoji:"💼",
+    blurb:"Polished, low-fuss",
+    line:"It suits working professionals who want a polished, reliable look with zero fuss.",
+    price:"Mid-market price point, around $18–$40",
+    channels:"Instagram, LinkedIn and email",
+    note:"reliability, speed and an effortless polished finish" }
+};
+
+var AUD_ORDER = ["teens","youngadults","luxury","eco","pros"];
+
+/* loading messages shown while the package is generated */
+var LOADER_MSGS = [
+  "Studying the brief…",
+  "Mixing the colour palette…",
+  "Sketching logo concepts…",
+  "Choosing the typography…",
+  "Designing the magazine ad…",
+  "Pinning the mood board…",
+  "Running the growth forecast…"
+];
+
+/* current-logo motifs — the rebrand keeps a visual thread to the legacy logo */
+var MOTIFS = {
+  wordmark:{ label:"Wordmark" },
+  monogram:{ label:"Initials" },
+  flame:{ label:"Flame" },
+  bloom:{ label:"Flower" },
+  leaf:{ label:"Leaf" },
+  droplet:{ label:"Droplet" },
+  sparkle:{ label:"Sparkle" },
+  heart:{ label:"Heart" },
+  crescent:{ label:"Crescent" },
+  gem:{ label:"Gem" }
+};
+var MOTIF_ORDER = ["wordmark","monogram","flame","bloom","leaf","droplet","sparkle","heart","crescent","gem"];
+
+
+/* ============================================================
+   ENGINE — utilities, colour science, the generation engine,
+   the SVG visual generators and the growth-forecast model.
+   ============================================================ */
+
+/* ---------- small utilities ---------- */
+function esc(s){ return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;"); }
+function pick(arr){ return arr[Math.floor(Math.random()*arr.length)]; }
+function shuffle(a){ a=a.slice(); for(var i=a.length-1;i>0;i--){ var j=Math.floor(Math.random()*(i+1)); var t=a[i];a[i]=a[j];a[j]=t; } return a; }
+function clamp(v,lo,hi){ return Math.max(lo,Math.min(hi,v)); }
+function applyCase(s,c){ if(c==="upper")return s.toUpperCase(); if(c==="lower")return s.toLowerCase(); return s; }
+function initials(name){
+  var w=name.trim().split(/\s+/).filter(Boolean);
+  if(w.length>=2) return (w[0][0]+w[1][0]).toUpperCase();
+  return (w[0]||"R")[0].toUpperCase();
+}
+
+/* ---------- colour science ---------- */
+function hexToRgb(h){
+  h=h.replace("#","");
+  if(h.length===3) h=h[0]+h[0]+h[1]+h[1]+h[2]+h[2];
+  return { r:parseInt(h.substr(0,2),16), g:parseInt(h.substr(2,2),16), b:parseInt(h.substr(4,2),16) };
+}
+function rgbToHex(r,g,b){
+  function c(x){ x=Math.round(clamp(x,0,255)).toString(16); return x.length===1?"0"+x:x; }
+  return "#"+c(r)+c(g)+c(b);
+}
+function rgbToHsl(r,g,b){
+  r/=255;g/=255;b/=255;
+  var mx=Math.max(r,g,b),mn=Math.min(r,g,b),h=0,s=0,l=(mx+mn)/2;
+  if(mx!==mn){
+    var d=mx-mn;
+    s=l>0.5?d/(2-mx-mn):d/(mx+mn);
+    if(mx===r) h=(g-b)/d+(g<b?6:0);
+    else if(mx===g) h=(b-r)/d+2;
+    else h=(r-g)/d+4;
+    h*=60;
+  }
+  return { h:h, s:s, l:l };
+}
+function hslToRgb(h,s,l){
+  h=(h%360+360)%360;
+  function hue(p,q,t){
+    if(t<0)t+=1; if(t>1)t-=1;
+    if(t<1/6)return p+(q-p)*6*t;
+    if(t<1/2)return q;
+    if(t<2/3)return p+(q-p)*(2/3-t)*6;
+    return p;
+  }
+  var r,g,b;
+  if(s===0){ r=g=b=l; }
+  else{
+    var q=l<0.5?l*(1+s):l+s-l*s, p=2*l-q;
+    r=hue(p,q,h/360+1/3); g=hue(p,q,h/360); b=hue(p,q,h/360-1/3);
+  }
+  return { r:r*255, g:g*255, b:b*255 };
+}
+function hexToHsl(h){ var c=hexToRgb(h); return rgbToHsl(c.r,c.g,c.b); }
+function hslHex(h,s,l){ var c=hslToRgb(h,s,l); return rgbToHex(c.r,c.g,c.b); }
+function shiftHue(hex,deg){ var x=hexToHsl(hex); return hslHex(x.h+deg,x.s,x.l); }
+function lighten(hex,amt){ var x=hexToHsl(hex); return hslHex(x.h,x.s,clamp(x.l+amt,0,1)); }
+function tint(hex,amt){ var x=hexToHsl(hex); return hslHex(x.h,clamp(x.s*0.85,0,1),clamp(x.l+amt,0,0.96)); }
+function relLum(hex){
+  var c=hexToRgb(hex);
+  function ch(v){ v/=255; return v<=0.03928?v/12.92:Math.pow((v+0.055)/1.055,2.4); }
+  return 0.2126*ch(c.r)+0.7152*ch(c.g)+0.0722*ch(c.b);
+}
+function readableOn(hex){ return relLum(hex)>0.48 ? "#1b1a22" : "#ffffff"; }
+
+/* psychology note derived from a colour's hue + lightness */
+function hueMeaning(hex){
+  var x=hexToHsl(hex), h=x.h, s=x.s, l=x.l;
+  if(s<0.16){
+    if(l<0.26) return "Deep neutrals add sophistication, drama and a grounded, premium feel.";
+    if(l<0.62) return "Mid neutrals keep the palette versatile and let the brighter colours lead.";
+    return "Soft neutrals create calm and space, letting the brand's colours breathe.";
+  }
+  if(h<15||h>=345) return "Red carries energy, passion and confidence — it makes a brand feel alive and hard to ignore.";
+  if(h<40) return "Warm orange feels friendly, optimistic and inviting — approachable energy.";
+  if(h<66) return "Yellow radiates optimism, creativity and youthful energy.";
+  if(h<160) return "Green signals nature, balance and wellbeing — it builds trust around health and care.";
+  if(h<200) return "Teal blends calm with clarity — fresh, clean and a little futuristic.";
+  if(h<256) return "Blue communicates trust, stability and intelligence — calm and dependable.";
+  if(h<300) return "Purple suggests luxury, imagination and craft — a creative, premium signal.";
+  return "Pink communicates warmth, playfulness and a modern, approachable femininity.";
+}
+function colorName(hex){
+  var x=hexToHsl(hex), h=x.h, s=x.s, l=x.l, adj;
+  if(l<0.22)adj="Deep"; else if(l<0.40)adj="Rich"; else if(l<0.60)adj="Warm";
+  else if(l<0.80)adj="Soft"; else adj="Pale";
+  if(s<0.16){
+    var n = l<0.25?"Charcoal":l<0.5?"Slate":l<0.74?"Stone":"Ivory";
+    return adj+" "+n;
+  }
+  var noun;
+  if(h<15||h>=345)noun="Rouge"; else if(h<40)noun="Amber"; else if(h<66)noun="Honey";
+  else if(h<160)noun="Fern"; else if(h<200)noun="Lagoon"; else if(h<256)noun="Azure";
+  else if(h<300)noun="Iris"; else noun="Orchid";
+  return adj+" "+noun;
+}
+function roleMap(pal){
+  var m={};
+  pal.colors.forEach(function(c){ m[c.role]=c.hex; });
+  return m;
+}
+
+/* ---------- generation engine ---------- */
+function fitScore(styleId,audId){
+  var st=STYLES[styleId];
+  if(st.best.indexOf(audId)>=0) return 1.22;
+  if(st.weak.indexOf(audId)>=0) return 0.86;
+  return 1.0;
+}
+function fitLabel(score){ return score>=1.2?"Excellent":score<=0.9?"Ambitious":"Solid"; }
+
+function derivePalette(base){
+  var dir=Math.random()<0.5?-1:1;
+  var shift=dir*(24+Math.floor(Math.random()*30));
+  var cols=base.colors.map(function(c){
+    var nh=shiftHue(c.hex,shift);
+    return { hex:nh, name:colorName(nh), role:c.role };
+  });
+  return {
+    name:"Studio Remix",
+    story:"A fresh remix of the core palette — the key hues are rotated for a more unexpected take, while the same light surface and dark ink keep everything readable and balanced.",
+    colors:cols
+  };
+}
+function buildPalettes(styleId){
+  var st=STYLES[styleId];
+  return [ st.palettes[0], st.palettes[1], derivePalette(st.palettes[0]) ];
+}
+
+function buildPersonality(state,pkg){
+  var st=STYLES[state.styleId], aud=AUDIENCES[state.audId];
+  var t=pkg.traits;
+  return "After the rebrand, <b>"+esc(state.brand)+"</b> becomes "+t[0]+", "+t[1]+
+    " and unmistakably "+t[2]+". "+st.styleLine+" "+aud.line+
+    " The brand should feel built around "+aud.note+".";
+}
+function buildSocialCaption(state,pkg){
+  var aud=AUDIENCES[state.audId];
+  return "New era, new look. “"+pkg.slogan+"” Introducing the rebranded "+
+    state.brand+" — reimagined for "+aud.label.toLowerCase()+". Same brand you know, a whole new glow.";
+}
+function buildPackage(state){
+  var st=STYLES[state.styleId];
+  var pkg={};
+  pkg.palettes=buildPalettes(state.styleId);
+  pkg.paletteIndex=0;
+  pkg.logoPool=buildLogoPool();
+  pkg.logoShown=4;
+  pkg.logoIndex=0;
+  pkg.sloganIdx=Math.floor(Math.random()*st.slogans.length);
+  pkg.slogan=st.slogans[pkg.sloganIdx];
+  pkg.traits=shuffle(st.traits).slice(0,3);
+  pkg.personality=buildPersonality(state,pkg);
+  pkg.socialCaption=buildSocialCaption(state,pkg);
+  pkg.forecast=computeForecast(state);
+  return pkg;
+}
+
+/* ---------- SVG: patterns ---------- */
+function patternDef(id,type,color){
+  var c=color;
+  switch(type){
+    case "lines": return '<pattern id="'+id+'" width="14" height="14" patternUnits="userSpaceOnUse"><path d="M0 14L14 0M-3 3L3 -3M11 17L17 11" stroke="'+c+'" stroke-width="1.2"/></pattern>';
+    case "diamond": return '<pattern id="'+id+'" width="26" height="26" patternUnits="userSpaceOnUse"><path d="M13 2L24 13L13 24L2 13Z" fill="none" stroke="'+c+'" stroke-width="1.1"/></pattern>';
+    case "confetti": return '<pattern id="'+id+'" width="46" height="46" patternUnits="userSpaceOnUse"><circle cx="9" cy="11" r="3.4" fill="'+c+'"/><rect x="30" y="6" width="7" height="7" rx="2" fill="'+c+'" transform="rotate(24 33 9)"/><circle cx="36" cy="34" r="2.6" fill="'+c+'"/><rect x="6" y="30" width="8" height="3.4" rx="1.7" fill="'+c+'" transform="rotate(-30 10 31)"/><circle cx="22" cy="24" r="2" fill="'+c+'"/></pattern>';
+    case "grid": return '<pattern id="'+id+'" width="22" height="22" patternUnits="userSpaceOnUse"><path d="M22 0H0V22" fill="none" stroke="'+c+'" stroke-width="1"/></pattern>';
+    case "scan": return '<pattern id="'+id+'" width="10" height="9" patternUnits="userSpaceOnUse"><line x1="0" y1="4.5" x2="10" y2="4.5" stroke="'+c+'" stroke-width="1.3"/><line x1="2" y1="0" x2="2" y2="9" stroke="'+c+'" stroke-width="0.7" opacity="0.6"/></pattern>';
+    case "sunburst": return '<pattern id="'+id+'" width="30" height="16" patternUnits="userSpaceOnUse"><path d="M0 16L15 0L30 16M-15 16L0 0L15 16M15 16L30 0L45 16" fill="none" stroke="'+c+'" stroke-width="1.2"/></pattern>';
+    case "stripes": return '<pattern id="'+id+'" width="22" height="22" patternUnits="userSpaceOnUse"><rect width="11" height="31" x="-5" y="-5" fill="'+c+'" transform="rotate(0)"/><path d="M-6 22L22 -6M5 33L33 5" stroke="'+c+'" stroke-width="9"/></pattern>';
+    case "hearts": return '<pattern id="'+id+'" width="30" height="30" patternUnits="userSpaceOnUse"><path d="M15 23c-7-4.5-10-8-10-12a4.6 4.6 0 0 1 9-1.6A4.6 4.6 0 0 1 25 11c0 4-3 7.5-10 12z" fill="'+c+'"/></pattern>';
+    case "dots": return '<pattern id="'+id+'" width="30" height="30" patternUnits="userSpaceOnUse"><circle cx="15" cy="15" r="6.5" fill="'+c+'"/></pattern>';
+    case "leaves": return '<pattern id="'+id+'" width="34" height="34" patternUnits="userSpaceOnUse"><path d="M17 6c7 2 11 8 11 17-9 0-15-4-17-11 5 1 8 3 10 7-1-5-2-9-4-13z" fill="'+c+'"/></pattern>';
+    default: return '<pattern id="'+id+'" width="20" height="20" patternUnits="userSpaceOnUse"><circle cx="10" cy="10" r="2" fill="'+c+'"/></pattern>';
+  }
+}
+function patternTile(type,fg,bg){
+  var id="pt"+Math.floor(Math.random()*1e6);
+  return '<svg viewBox="0 0 200 150" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:100%;display:block">'+
+    '<defs>'+patternDef(id,type,fg)+'</defs>'+
+    '<rect width="200" height="150" fill="'+bg+'"/>'+
+    '<rect width="200" height="150" fill="url(#'+id+')"/></svg>';
+}
+
+/* ---------- SVG: logo concepts ---------- */
+function logoScheme(pal,n){
+  var m=roleMap(pal);
+  var schemes=[
+    { bg:m.surface, text:m.ink, mark:m.primary, sub:m.secondary },
+    { bg:m.primary, text:readableOn(m.primary), mark:readableOn(m.primary), sub:readableOn(m.primary) },
+    { bg:m.ink, text:m.surface, mark:m.accent, sub:lighten(m.accent,0.06) }
+  ];
+  return schemes[n%3];
+}
+function fitLen(text,charW,maxW){
+  var est=text.length*charW;
+  return est>maxW ? ' textLength="'+maxW+'" lengthAdjust="spacingAndGlyphs"' : '';
+}
+function markShape(type,cx,cy,r,fill,stroke){
+  switch(type){
+    case "ring": return '<circle cx="'+cx+'" cy="'+cy+'" r="'+r+'" fill="none" stroke="'+stroke+'" stroke-width="3.4"/>';
+    case "badge": return '<circle cx="'+cx+'" cy="'+cy+'" r="'+r+'" fill="none" stroke="'+stroke+'" stroke-width="3.4"/><circle cx="'+cx+'" cy="'+cy+'" r="'+(r-7)+'" fill="none" stroke="'+stroke+'" stroke-width="1.2"/>';
+    case "square": return '<rect x="'+(cx-r)+'" y="'+(cy-r)+'" width="'+(2*r)+'" height="'+(2*r)+'" fill="'+fill+'"/>';
+    case "squircle": return '<rect x="'+(cx-r)+'" y="'+(cy-r)+'" width="'+(2*r)+'" height="'+(2*r)+'" rx="'+(r*0.42)+'" fill="'+fill+'"/>';
+    case "circle": return '<circle cx="'+cx+'" cy="'+cy+'" r="'+r+'" fill="'+fill+'"/>';
+    case "hex": var p=[];for(var i=0;i<6;i++){var a=Math.PI/180*(60*i-90);p.push((cx+r*Math.cos(a)).toFixed(1)+","+(cy+r*Math.sin(a)).toFixed(1));}
+      return '<polygon points="'+p.join(" ")+'" fill="'+fill+'"/>';
+    case "blob": return '<path transform="translate('+cx+' '+cy+') scale('+(r/52)+')" d="M0-50C28-50 50-26 50 2 50 30 26 52-2 50-30 48-52 26-50-2-48-30-26-50 0-50Z" fill="'+fill+'"/>';
+    case "leaf": return '<circle cx="'+cx+'" cy="'+cy+'" r="'+r+'" fill="none" stroke="'+stroke+'" stroke-width="3"/>'+
+      '<path transform="translate('+(cx+r-12)+' '+(cy-r+10)+')" d="M0 0c11 3 17 12 17 26-14 0-23-6-26-17 7 2 12 5 15 11-2-8-4-14-6-20z" fill="'+stroke+'"/>';
+    default: return '';
+  }
+}
+/* motif icon library — each motif is drawn centred on (0,0), spanning roughly -38..38 */
+function motifSVG(kind,fill,accent){
+  accent=accent||fill;
+  switch(kind){
+    case "flame": return '<path d="M0 -36C8 -18 24 -8 20 10 16 30 4 36 0 36-4 36-16 30-20 10-24 -8-8 -18 0 -36Z" fill="'+fill+'"/>'+
+      '<path d="M0 -6C4 2 9 8 7 16 5 24 1 27 0 27-1 27-5 24-7 16-9 8-4 2 0 -6Z" fill="'+accent+'"/>';
+    case "droplet": return '<path d="M0 -36C16 -10 25 4 25 14A25 25 0 0 1 -25 14C-25 4 -16 -10 0 -36Z" fill="'+fill+'"/>'+
+      '<ellipse cx="-8" cy="11" rx="6.5" ry="8" fill="'+accent+'" opacity="0.55"/>';
+    case "leaf": return '<path d="M0 37C-21 21 -21 -17 0 -37 21 -17 21 21 0 37Z" fill="'+fill+'"/>'+
+      '<path d="M0 -31L0 31" stroke="'+accent+'" stroke-width="3.4" fill="none" stroke-linecap="round"/>';
+    case "heart": return '<path d="M0 32C-31 9 -29 -23 -10 -23-1 -23 0 -14 0 -10 0 -14 1 -23 10 -23 29 -23 31 9 0 32Z" fill="'+fill+'"/>';
+    case "sparkle": return '<path d="M0 -38C5 -14 14 -5 38 0 14 5 5 14 0 38-5 14-14 5-38 0-14 -5-5 -14 0 -38Z" fill="'+fill+'"/>'+
+      '<path d="M26 -30C27 -23 31 -19 38 -18 31 -17 27 -13 26 -6 25 -13 21 -17 14 -18 21 -19 25 -23 26 -30Z" fill="'+accent+'"/>';
+    case "crescent": return '<path d="M15 -35A35 35 0 1 0 15 35 27 27 0 1 1 15 -35Z" fill="'+fill+'"/>';
+    case "gem": return '<path d="M0 -33L31 -8 0 37 -31 -8Z" fill="'+fill+'"/>'+
+      '<path d="M-31 -8H31M0 -33V37M-15 -20 -9 13M15 -20 9 13" stroke="'+accent+'" stroke-width="2" fill="none" opacity="0.55"/>';
+    case "bloom":
+      var p="";for(var i=0;i<5;i++){ p+='<ellipse cx="0" cy="-21" rx="13.5" ry="23" fill="'+fill+'" transform="rotate('+(72*i)+')"/>'; }
+      return p+'<circle cx="0" cy="0" r="11.5" fill="'+accent+'"/>';
+    default: return "";
+  }
+}
+function motifIsIcon(kind){ return kind!=="wordmark"&&kind!=="monogram"; }
+
+/* render a logo "mark" — either a drawn motif or the brand initials */
+function renderMark(kind,cx,cy,size,fill,accent,df,brand){
+  if(kind==="wordmark") return "";
+  if(kind==="monogram"||kind==="initial"){
+    var ini=initials(brand), fs=ini.length>1?size*0.82:size;
+    return '<text x="'+cx+'" y="'+(cy+fs*0.35)+'" text-anchor="middle" font-family="'+df+'" font-size="'+fs+'" font-weight="700" fill="'+fill+'">'+esc(ini)+'</text>';
+  }
+  var k=(size/82).toFixed(3);
+  return '<g transform="translate('+cx+' '+cy+') scale('+k+')">'+motifSVG(kind,fill,accent)+'</g>';
+}
+
+/* the six logo layout systems used to evolve the legacy mark */
+var LOGO_LAYOUTS=["iconTop","iconLeft","monogram","emblem","wordmarkAccent","badgeTile"];
+var LOGO_CAPTIONS={iconTop:"Stacked lockup",iconLeft:"Horizontal lockup",monogram:"Monogram mark",emblem:"Crest emblem",wordmarkAccent:"Signature wordmark",badgeTile:"App-icon mark"};
+
+function buildLogoPool(){
+  var pool=[];
+  for(var l=0;l<LOGO_LAYOUTS.length;l++)
+    for(var sc=0;sc<3;sc++)
+      for(var ac=0;ac<3;ac++)
+        pool.push({layout:LOGO_LAYOUTS[l],scheme:sc,accent:ac});
+  return shuffle(pool);
+}
+
+function buildLogoConcept(brand,styleId,pal,spec){
+  var st=STYLES[styleId], cs=logoScheme(pal,spec.scheme), df=st.fonts.display;
+  var disp=applyCase(brand,st.logo.case), tr=st.logo.track;
+  var motif=STATE.motif||"wordmark";
+  var iconKind=motifIsIcon(motif)?motif:"initial";
+  var acCols=[cs.text,cs.sub,cs.mark], ac=acCols[spec.accent]||cs.text;
+  var s='<svg viewBox="0 0 460 270" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:100%;display:block">';
+  s+='<rect width="460" height="270" fill="'+cs.bg+'"/>';
+  var L=spec.layout, wt=st.logo.weight;
+  if(L==="iconTop"){
+    s+=renderMark(iconKind,230,94,iconKind==="initial"?80:82,cs.mark,ac,df,brand);
+    s+='<text x="230" y="188" text-anchor="middle" font-family="'+df+'" font-size="38" font-weight="'+wt+'" letter-spacing="'+tr+'" fill="'+cs.text+'"'+fitLen(disp,24,360)+'>'+esc(disp)+'</text>';
+    s+='<text x="230" y="214" text-anchor="middle" font-family="Jost,sans-serif" font-size="10.5" letter-spacing="4" fill="'+cs.mark+'">REBRANDED BEAUTY</text>';
+  } else if(L==="iconLeft"){
+    s+=renderMark(iconKind,148,128,iconKind==="initial"?72:74,cs.mark,ac,df,brand);
+    s+='<line x1="200" y1="100" x2="200" y2="158" stroke="'+cs.mark+'" stroke-width="2"/>';
+    s+='<text x="218" y="132" font-family="'+df+'" font-size="37" font-weight="'+wt+'" letter-spacing="'+Math.min(tr,3)+'" fill="'+cs.text+'"'+fitLen(disp,21,212)+'>'+esc(disp)+'</text>';
+    s+='<text x="218" y="158" font-family="Jost,sans-serif" font-size="10" letter-spacing="3.5" fill="'+cs.mark+'">BEAUTY · STUDIO</text>';
+  } else if(L==="monogram"){
+    var shp=(st.logo.shape==="none")?"ring":st.logo.shape;
+    var solid={square:1,squircle:1,circle:1,hex:1,blob:1};
+    s+=markShape(shp,230,100,58,cs.mark,cs.mark);
+    var inColor=solid[shp]?cs.bg:cs.mark, inAcc=solid[shp]?cs.bg:ac;
+    s+=renderMark(iconKind,230,100,iconKind==="initial"?60:62,inColor,inAcc,df,brand);
+    s+='<text x="230" y="206" text-anchor="middle" font-family="'+df+'" font-size="32" font-weight="'+wt+'" letter-spacing="'+tr+'" fill="'+cs.text+'"'+fitLen(disp,21,330)+'>'+esc(disp)+'</text>';
+    s+='<text x="230" y="230" text-anchor="middle" font-family="Jost,sans-serif" font-size="10" letter-spacing="4" fill="'+cs.mark+'">EST. 2026</text>';
+  } else if(L==="emblem"){
+    s+='<circle cx="230" cy="118" r="100" fill="none" stroke="'+cs.mark+'" stroke-width="3"/>';
+    s+='<circle cx="230" cy="118" r="90" fill="none" stroke="'+cs.mark+'" stroke-width="1"/>';
+    s+='<text x="230" y="66" text-anchor="middle" font-family="Jost,sans-serif" font-size="10" letter-spacing="4" fill="'+cs.sub+'">EST. 2026</text>';
+    s+=renderMark(iconKind,230,106,iconKind==="initial"?48:52,cs.mark,ac,df,brand);
+    s+='<line x1="186" y1="140" x2="274" y2="140" stroke="'+cs.mark+'" stroke-width="1"/>';
+    s+='<text x="230" y="166" text-anchor="middle" font-family="'+df+'" font-size="20" font-weight="'+wt+'" letter-spacing="'+Math.min(tr,3)+'" fill="'+cs.text+'"'+fitLen(disp,13,150)+'>'+esc(disp)+'</text>';
+    s+='<text x="230" y="186" text-anchor="middle" font-family="Jost,sans-serif" font-size="9" letter-spacing="3" fill="'+cs.sub+'">BEAUTY STUDIO</text>';
+  } else if(L==="wordmarkAccent"){
+    if(motifIsIcon(motif)) s+=renderMark(motif,230,66,42,cs.mark,ac,df,brand);
+    else s+='<path d="M230 50L241 65 230 80 219 65Z" fill="'+cs.mark+'"/>';
+    s+='<text x="230" y="108" text-anchor="middle" font-family="Jost,sans-serif" font-size="11" letter-spacing="6" fill="'+cs.mark+'">B E A U T Y</text>';
+    s+='<text x="230" y="166" text-anchor="middle" font-family="'+df+'" font-size="50" font-weight="'+(wt<600?700:wt)+'" letter-spacing="'+tr+'" fill="'+cs.text+'"'+fitLen(disp,32,370)+'>'+esc(disp)+'</text>';
+    s+='<rect x="200" y="190" width="60" height="5" fill="'+cs.mark+'"/>';
+  } else { /* badgeTile */
+    s+='<rect x="178" y="42" width="104" height="104" rx="26" fill="'+cs.mark+'"/>';
+    s+=renderMark(iconKind,230,94,iconKind==="initial"?62:66,cs.bg,cs.bg,df,brand);
+    s+='<text x="230" y="198" text-anchor="middle" font-family="'+df+'" font-size="30" font-weight="'+wt+'" letter-spacing="'+tr+'" fill="'+cs.text+'"'+fitLen(disp,20,330)+'>'+esc(disp)+'</text>';
+    s+='<text x="230" y="222" text-anchor="middle" font-family="Jost,sans-serif" font-size="10" letter-spacing="4" fill="'+cs.mark+'">REBRANDED · 2026</text>';
+  }
+  return s+'</svg>';
+}
+
+/* the "before" — a deliberately plain rendering of the brand's current logo */
+function buildLegacyLogo(brand,motif){
+  var dark="#6f6a61", pale="#ebe7df", line="#cbc5b9";
+  var iconKind=motifIsIcon(motif)?motif:(motif==="monogram"?"initial":null);
+  var s='<svg viewBox="0 0 460 270" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:100%;display:block">';
+  s+='<rect width="460" height="270" fill="'+pale+'"/>';
+  s+='<rect x="22" y="22" width="416" height="226" fill="none" stroke="'+line+'" stroke-width="2"/>';
+  s+='<rect x="30" y="30" width="400" height="210" fill="none" stroke="'+line+'" stroke-width="1"/>';
+  var ny;
+  if(iconKind==="initial"){
+    s+='<text x="230" y="120" text-anchor="middle" font-family="Cormorant Garamond,serif" font-size="62" font-weight="600" fill="'+dark+'">'+esc(initials(brand))+'</text>';
+    ny=178;
+  } else if(iconKind){
+    s+='<g transform="translate(230 96) scale(0.74)">'+motifSVG(iconKind,dark,dark)+'</g>';
+    ny=184;
+  } else { ny=150; }
+  s+='<text x="230" y="'+ny+'" text-anchor="middle" font-family="Cormorant Garamond,serif" font-size="40" letter-spacing="5" fill="'+dark+'"'+fitLen(brand.toUpperCase(),26,356)+'>'+esc(brand.toUpperCase())+'</text>';
+  s+='<line x1="162" y1="'+(ny+14)+'" x2="298" y2="'+(ny+14)+'" stroke="'+dark+'" stroke-width="1"/>';
+  s+='<text x="230" y="'+(ny+33)+'" text-anchor="middle" font-family="Cormorant Garamond,serif" font-size="11" letter-spacing="3.5" fill="'+dark+'">ESTABLISHED · BEAUTY CO.</text>';
+  return s+'</svg>';
+}
+
+/* ---------- SVG: product illustration ---------- */
+function productGroup(pal,cx,cy,scale){
+  var m=roleMap(pal);
+  var body=lighten(m.accent,0.04), cap=m.ink, label=m.surface;
+  var g='<g transform="translate('+cx+' '+cy+') scale('+scale+')">';
+  g+='<ellipse cx="0" cy="118" rx="74" ry="13" fill="'+m.ink+'" opacity="0.12"/>';
+  g+='<rect x="-50" y="-30" width="100" height="148" rx="16" fill="'+body+'"/>';
+  g+='<rect x="-50" y="-30" width="100" height="148" rx="16" fill="none" stroke="'+m.ink+'" stroke-width="1.4" opacity="0.18"/>';
+  g+='<rect x="-30" y="-66" width="60" height="40" rx="7" fill="'+cap+'"/>';
+  g+='<rect x="-13" y="-84" width="26" height="22" rx="5" fill="'+cap+'"/>';
+  g+='<rect x="-37" y="12" width="74" height="62" rx="9" fill="'+label+'"/>';
+  g+='<circle cx="0" cy="32" r="9" fill="none" stroke="'+m.primary+'" stroke-width="2"/>';
+  g+='<line x1="-22" y1="52" x2="22" y2="52" stroke="'+m.primary+'" stroke-width="2.4"/>';
+  g+='<line x1="-15" y1="61" x2="15" y2="61" stroke="'+m.secondary+'" stroke-width="1.8"/>';
+  g+='</g>';
+  return g;
+}
+
+/* ---------- text wrap helper ---------- */
+function wrapWords(text,maxChars){
+  var words=text.split(" "),lines=[],cur="";
+  for(var i=0;i<words.length;i++){
+    var t=cur?cur+" "+words[i]:words[i];
+    if(t.length>maxChars && cur){ lines.push(cur); cur=words[i]; }
+    else cur=t;
+  }
+  if(cur)lines.push(cur);
+  return lines;
+}
+
+/* ---------- SVG: magazine poster ---------- */
+function buildPoster(state,pkg){
+  var st=STYLES[state.styleId], pal=pkg.palettes[pkg.paletteIndex], m=roleMap(pal);
+  var aud=AUDIENCES[state.audId], df=st.fonts.display;
+  var onPanel=readableOn(m.primary);
+  var pid="pp"+Math.floor(Math.random()*1e6);
+  var s='<svg viewBox="0 0 600 800" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:100%;display:block">';
+  s+='<defs>'+patternDef(pid,st.pattern,onPanel)+'</defs>';
+  s+='<rect width="600" height="800" fill="'+m.surface+'"/>';
+  s+='<rect width="600" height="556" fill="'+m.primary+'"/>';
+  s+='<rect width="600" height="556" fill="url(#'+pid+')" opacity="0.12"/>';
+  /* header */
+  s+='<text x="44" y="68" font-family="'+df+'" font-size="26" font-weight="'+st.logo.weight+'" letter-spacing="'+Math.min(st.logo.track,3)+'" fill="'+onPanel+'">'+esc(applyCase(state.brand,st.logo.case))+'</text>';
+  s+='<text x="556" y="66" text-anchor="end" font-family="Jost,sans-serif" font-size="11" letter-spacing="3" fill="'+onPanel+'" opacity="0.75">REBRAND EDITION ’26</text>';
+  s+='<line x1="44" y1="86" x2="556" y2="86" stroke="'+onPanel+'" stroke-width="1" opacity="0.4"/>';
+  /* slogan */
+  var lines=wrapWords(pkg.slogan,15), fs=lines.length>2?44:52, lh=fs+10;
+  var startY=300-((lines.length-1)*lh)/2;
+  for(var i=0;i<lines.length;i++){
+    s+='<text x="44" y="'+(startY+i*lh)+'" font-family="'+df+'" font-size="'+fs+'" font-weight="'+(st.logo.weight<600?700:st.logo.weight)+'" fill="'+onPanel+'"'+fitLen(lines[i],fs*0.6,360)+'>'+esc(lines[i])+'</text>';
+  }
+  s+='<text x="44" y="'+(startY+lines.length*lh+18)+'" font-family="Jost,sans-serif" font-size="14" letter-spacing="2" fill="'+onPanel+'" opacity="0.85">THE NEW '+esc(state.brand.toUpperCase())+' — FOR '+esc(aud.label.toUpperCase())+'</text>';
+  /* product */
+  s+=productGroup(pal,452,300,0.92);
+  /* NEW tag */
+  s+='<g transform="translate(508 150) rotate(14)"><rect x="-44" y="-19" width="88" height="38" rx="19" fill="'+m.accent+'"/><text x="0" y="6" text-anchor="middle" font-family="Jost,sans-serif" font-weight="700" font-size="15" letter-spacing="2" fill="'+readableOn(m.accent)+'">NEW</text></g>';
+  /* lower band */
+  s+='<text x="44" y="624" font-family="Playfair Display,serif" font-style="italic" font-size="23" fill="'+m.ink+'">“'+esc(st.mood.statement)+'”</text>';
+  /* palette strip */
+  var sw=pal.colors, bw=512/sw.length;
+  for(var j=0;j<sw.length;j++){
+    s+='<rect x="'+(44+j*bw)+'" y="664" width="'+(bw-6)+'" height="40" rx="6" fill="'+sw[j].hex+'"/>';
+  }
+  s+='<text x="44" y="744" font-family="Jost,sans-serif" font-size="13" fill="'+m.ink+'" opacity="0.7">'+esc(state.brand)+' · '+esc(st.label)+' rebrand</text>';
+  s+='<text x="556" y="744" text-anchor="end" font-family="Jost,sans-serif" font-size="13" font-weight="600" fill="'+m.primary+'">Rebranded by ReGlow</text>';
+  return s+'</svg>';
+}
+
+/* ---------- SVG: social posts ---------- */
+function buildSocialSquare(state,pkg){
+  var st=STYLES[state.styleId], pal=pkg.palettes[pkg.paletteIndex], m=roleMap(pal), df=st.fonts.display;
+  var on=readableOn(m.primary), pid="ps"+Math.floor(Math.random()*1e6);
+  var s='<svg viewBox="0 0 540 540" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:100%;display:block">';
+  s+='<defs>'+patternDef(pid,st.pattern,on)+'</defs>';
+  s+='<rect width="540" height="540" fill="'+m.primary+'"/>';
+  s+='<rect width="540" height="540" fill="url(#'+pid+')" opacity="0.13"/>';
+  s+='<circle cx="270" cy="218" r="150" fill="'+m.surface+'" opacity="0.14"/>';
+  s+='<text x="270" y="92" text-anchor="middle" font-family="Jost,sans-serif" font-size="13" letter-spacing="5" fill="'+on+'">THE REBRAND</text>';
+  var lines=wrapWords(pkg.slogan,16), fs=lines.length>2?40:50, lh=fs+9;
+  var sy=250-((lines.length-1)*lh)/2;
+  for(var i=0;i<lines.length;i++){
+    s+='<text x="270" y="'+(sy+i*lh)+'" text-anchor="middle" font-family="'+df+'" font-size="'+fs+'" font-weight="'+(st.logo.weight<600?700:st.logo.weight)+'" fill="'+on+'"'+fitLen(lines[i],fs*0.58,460)+'>'+esc(lines[i])+'</text>';
+  }
+  s+='<rect x="195" y="338" width="150" height="3" fill="'+m.accent+'"/>';
+  s+='<text x="270" y="392" text-anchor="middle" font-family="'+df+'" font-size="32" font-weight="'+st.logo.weight+'" letter-spacing="'+Math.min(st.logo.track,3)+'" fill="'+on+'"'+fitLen(applyCase(state.brand,st.logo.case),20,300)+'>'+esc(applyCase(state.brand,st.logo.case))+'</text>';
+  s+='<g transform="translate(270 470)"><rect x="-110" y="-22" width="220" height="44" rx="22" fill="'+m.surface+'"/><text x="0" y="6" text-anchor="middle" font-family="Jost,sans-serif" font-size="15" font-weight="600" fill="'+m.ink+'">@'+esc(state.brand.toLowerCase().replace(/[^a-z0-9]/g,""))+'</text></g>';
+  return s+'</svg>';
+}
+function buildSocialStory(state,pkg){
+  var st=STYLES[state.styleId], pal=pkg.palettes[pkg.paletteIndex], m=roleMap(pal), df=st.fonts.display;
+  var on=readableOn(m.ink), pid="pv"+Math.floor(Math.random()*1e6);
+  var s='<svg viewBox="0 0 360 640" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:100%;display:block">';
+  s+='<defs>'+patternDef(pid,st.pattern,m.primary)+'<linearGradient id="'+pid+'g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="'+m.ink+'"/><stop offset="1" stop-color="'+shiftHue(m.ink,12)+'"/></linearGradient></defs>';
+  s+='<rect width="360" height="640" fill="url(#'+pid+'g)"/>';
+  s+='<rect width="360" height="640" fill="url(#'+pid+')" opacity="0.16"/>';
+  s+='<text x="180" y="84" text-anchor="middle" font-family="Jost,sans-serif" font-size="12" letter-spacing="4" fill="'+m.accent+'">NEW LOOK · SAME LOVE</text>';
+  s+='<text x="180" y="146" text-anchor="middle" font-family="'+df+'" font-size="30" font-weight="'+st.logo.weight+'" letter-spacing="'+Math.min(st.logo.track,3)+'" fill="'+on+'"'+fitLen(applyCase(state.brand,st.logo.case),19,300)+'>'+esc(applyCase(state.brand,st.logo.case))+'</text>';
+  s+=productGroup(pal,180,330,0.94);
+  var lines=wrapWords(pkg.slogan,18), fs=lines.length>2?23:28, lh=fs+7;
+  var sy=470;
+  for(var i=0;i<lines.length;i++){
+    s+='<text x="180" y="'+(sy+i*lh)+'" text-anchor="middle" font-family="'+df+'" font-size="'+fs+'" font-weight="'+(st.logo.weight<600?700:st.logo.weight)+'" fill="'+on+'">'+esc(lines[i])+'</text>';
+  }
+  s+='<g transform="translate(180 582)"><rect x="-92" y="-21" width="184" height="42" rx="21" fill="'+m.primary+'"/><text x="0" y="6" text-anchor="middle" font-family="Jost,sans-serif" font-size="14" font-weight="700" letter-spacing="1" fill="'+readableOn(m.primary)+'">DISCOVER THE REBRAND</text></g>';
+  return s+'</svg>';
+}
+
+/* ---------- growth-forecast model ---------- */
+function computeForecast(state){
+  var sample=false;
+  var rev=Number(state.revenue)||0;
+  var mkt=Number(state.marketing)||0;
+  if(rev<=0){ rev=500000; sample=true; }
+  if(mkt<=0){ mkt=Math.round(rev*0.12); }   /* estimate marketing at 12% of revenue if blank */
+  var fit=fitScore(state.styleId,state.audId);
+  var mktRatio=clamp(mkt/rev,0,0.6);
+  var mktAmp=0.85+0.6*(1-Math.exp(-3.2*mktRatio));         /* ~0.85 .. ~1.43 */
+  var compMap={low:1.10,med:1.0,high:0.92};
+  var compF=compMap[state.comp]||1.0;
+  var base=0.12;                                            /* documented avg rebrand uplift */
+  var full=clamp(base*fit*mktAmp*compF,0.03,0.34);
+  var r1=0.45,r2=0.80,r3=1.0;                               /* realisation curve */
+  var y1=full*r1, y2=full*r2, y3=full*r3;
+  var revY1=rev*(1+y1), revY2=rev*(1+y2), revY3=rev*(1+y3);
+  var extra3=(revY1-rev)+(revY2-rev)+(revY3-rev);
+  return {
+    sample:sample, revenue:rev, marketing:mkt, comp:state.comp,
+    fit:fit, fitLabel:fitLabel(fit), mktRatio:mktRatio, mktAmp:mktAmp, compF:compF,
+    base:base, full:full, y1:y1, y2:y2, y3:y3,
+    revNow:rev, revY1:revY1, revY2:revY2, revY3:revY3,
+    extraY3annual:revY3-rev, extra3yr:extra3
+  };
+}
+function fmtMoney(n){
+  n=Math.round(n);
+  if(n>=1e6) return "$"+(n/1e6).toFixed(n>=1e7?0:1)+"M";
+  if(n>=1e3) return "$"+Math.round(n/1e3)+"K";
+  return "$"+n.toLocaleString();
+}
+function fmtPct(x){ return (x>=0?"+":"")+(x*100).toFixed(1)+"%"; }
+
+/* ---------- SVG: forecast chart ---------- */
+function buildChart(fc){
+  var W=580,H=330,padL=64,padR=24,padT=34,padB=64;
+  var plotW=W-padL-padR, plotH=H-padT-padB;
+  var groups=[
+    {label:"Now",base:fc.revNow,brand:fc.revNow,single:true},
+    {label:"Year 1",base:fc.revNow,brand:fc.revY1},
+    {label:"Year 2",base:fc.revNow,brand:fc.revY2},
+    {label:"Year 3",base:fc.revNow,brand:fc.revY3}
+  ];
+  var maxV=fc.revY3*1.16;
+  function y(v){ return padT+plotH-(v/maxV)*plotH; }
+  var s='<svg viewBox="0 0 '+W+' '+H+'" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:auto;display:block">';
+  s+='<defs><linearGradient id="barg" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#6b3fa0"/><stop offset="0.55" stop-color="#e94f7c"/><stop offset="1" stop-color="#f6a97e"/></linearGradient></defs>';
+  /* gridlines */
+  for(var g=0;g<=4;g++){
+    var gv=maxV*g/4, gy=y(gv);
+    s+='<line x1="'+padL+'" y1="'+gy+'" x2="'+(W-padR)+'" y2="'+gy+'" stroke="#ece6dd" stroke-width="1"/>';
+    s+='<text x="'+(padL-10)+'" y="'+(gy+4)+'" text-anchor="end" font-family="Jost,sans-serif" font-size="10.5" fill="#9b97a4">'+fmtMoney(gv)+'</text>';
+  }
+  var gw=plotW/groups.length;
+  for(var i=0;i<groups.length;i++){
+    var gx=padL+i*gw+gw/2, grp=groups[i];
+    if(grp.single){
+      var bw=34, by=y(grp.brand);
+      s+='<rect x="'+(gx-bw/2)+'" y="'+by+'" width="'+bw+'" height="'+(padT+plotH-by)+'" rx="5" fill="#cdc7d2"/>';
+      s+='<text x="'+gx+'" y="'+(by-9)+'" text-anchor="middle" font-family="Jost,sans-serif" font-size="11" font-weight="600" fill="#6c6878">'+fmtMoney(grp.brand)+'</text>';
+    } else {
+      var bw2=27, gap=7;
+      var x1=gx-bw2-gap/2, x2=gx+gap/2;
+      var yb=y(grp.base), yr=y(grp.brand);
+      s+='<rect x="'+x1+'" y="'+yb+'" width="'+bw2+'" height="'+(padT+plotH-yb)+'" rx="5" fill="#cdc7d2"/>';
+      s+='<rect x="'+x2+'" y="'+yr+'" width="'+bw2+'" height="'+(padT+plotH-yr)+'" rx="5" fill="url(#barg)"/>';
+      s+='<text x="'+(x2+bw2/2)+'" y="'+(yr-9)+'" text-anchor="middle" font-family="Jost,sans-serif" font-size="11" font-weight="700" fill="#e94f7c">'+fmtMoney(grp.brand)+'</text>';
+    }
+    s+='<text x="'+gx+'" y="'+(padT+plotH+22)+'" text-anchor="middle" font-family="Jost,sans-serif" font-size="12.5" font-weight="600" fill="#4a4854">'+grp.label+'</text>';
+  }
+  s+='<line x1="'+padL+'" y1="'+(padT+plotH)+'" x2="'+(W-padR)+'" y2="'+(padT+plotH)+'" stroke="#c7c1b8" stroke-width="1.5"/>';
+  /* legend */
+  s+='<rect x="'+padL+'" y="'+(H-22)+'" width="13" height="13" rx="3" fill="#cdc7d2"/><text x="'+(padL+19)+'" y="'+(H-11)+'" font-family="Jost,sans-serif" font-size="11.5" fill="#6c6878">Without rebrand</text>';
+  s+='<rect x="'+(padL+150)+'" y="'+(H-22)+'" width="13" height="13" rx="3" fill="url(#barg)"/><text x="'+(padL+169)+'" y="'+(H-11)+'" font-family="Jost,sans-serif" font-size="11.5" fill="#6c6878">Projected with rebrand</text>';
+  return s+'</svg>';
+}
+
+/* ============================================================
+   UI — builder flow, rendering and customisation tools.
+   ============================================================ */
+var STATE={ brand:"", styleId:"", audId:"", motif:"wordmark", revenue:0, marketing:0, comp:"med", pkg:null };
+function el(id){ return document.getElementById(id); }
+var PAT_NAME={lines:"Fine line work",diamond:"Diamond lattice",confetti:"Confetti scatter",grid:"Precision grid",scan:"Scan lines",sunburst:"Sunray chevron",stripes:"Bold diagonal",hearts:"Sweetheart motif",dots:"Bold polka",leaves:"Botanical leaf"};
+
+/* ---------- build the chip pickers ---------- */
+function motifChipIcon(id){
+  if(id==="wordmark") return '<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg"><text x="50" y="66" text-anchor="middle" font-family="Playfair Display,serif" font-size="46" font-weight="700" fill="#1b1a22">Aa</text></svg>';
+  if(id==="monogram") return '<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg"><text x="50" y="64" text-anchor="middle" font-family="Playfair Display,serif" font-size="40" font-weight="800" fill="#1b1a22">AB</text></svg>';
+  return '<svg viewBox="-52 -52 104 104" xmlns="http://www.w3.org/2000/svg">'+motifSVG(id,"#1b1a22","#e94f7c")+'</svg>';
+}
+function renderChips(){
+  var h="";
+  STYLE_ORDER.forEach(function(id){
+    var st=STYLES[id], c=st.palettes[0].colors;
+    var grad="linear-gradient(135deg,"+c[0].hex+" 0 34%,"+c[1].hex+" 34% 67%,"+c[2].hex+" 67% 100%)";
+    h+='<div class="chip" data-style="'+id+'">'+
+       '<div class="chip-sw" style="background:'+grad+'"></div>'+
+       '<div class="chip-name">'+st.label+'</div>'+
+       '<div class="chip-sub">'+st.blurb+'</div></div>';
+  });
+  el("styleGrid").innerHTML=h; h="";
+  AUD_ORDER.forEach(function(id){
+    var a=AUDIENCES[id];
+    h+='<div class="chip" data-aud="'+id+'">'+
+       '<div class="chip-emoji">'+a.emoji+'</div>'+
+       '<div class="chip-name">'+a.label+'</div>'+
+       '<div class="chip-sub">'+a.blurb+'</div></div>';
+  });
+  el("audGrid").innerHTML=h; h="";
+  MOTIF_ORDER.forEach(function(id){
+    h+='<div class="chip" data-motif="'+id+'">'+
+       '<div class="chip-motif">'+motifChipIcon(id)+'</div>'+
+       '<div class="chip-name">'+MOTIFS[id].label+'</div></div>';
+  });
+  el("motifGrid").innerHTML=h;
+}
+function updateSummary(){
+  var s=el("pickedSummary");
+  if(STATE.styleId&&STATE.audId){
+    s.classList.remove("err");
+    s.innerHTML="Rebranding as <b>"+STYLES[STATE.styleId].label+"</b> for <b>"+AUDIENCES[STATE.audId].label+"</b>.";
+  } else if(STATE.styleId||STATE.audId){
+    s.classList.remove("err");
+    s.innerHTML="One more choice to go…";
+  } else {
+    s.classList.remove("err");
+    s.textContent="Pick a style and audience to begin.";
+  }
+}
+function showErr(msg){
+  var s=el("pickedSummary");
+  s.classList.add("err"); s.textContent=msg;
+}
+
+/* ---------- loader ---------- */
+function runLoader(done){
+  var L=el("loader"), M=el("loaderMsg"), i=0;
+  M.textContent=LOADER_MSGS[0];
+  L.classList.add("on");
+  var iv=setInterval(function(){
+    i=(i+1)%LOADER_MSGS.length;
+    M.textContent=LOADER_MSGS[i];
+  },260);
+  setTimeout(function(){
+    clearInterval(iv);
+    L.classList.remove("on");
+    done();
+  },1750);
+}
+
+/* ---------- generate ---------- */
+function onGenerate(){
+  var brand=el("brandName").value.trim();
+  if(!brand){ showErr("Please enter a brand name first."); el("brandName").focus(); return; }
+  if(!STATE.styleId){ showErr("Please choose a rebrand aesthetic."); return; }
+  if(!STATE.audId){ showErr("Please choose a target audience."); return; }
+  STATE.brand=brand;
+  STATE.revenue=Number(el("curRev").value)||0;
+  STATE.marketing=Number(el("curMkt").value)||0;
+  STATE.comp=el("compLevel").value;
+  runLoader(function(){
+    STATE.pkg=buildPackage(STATE);
+    renderResults();
+    el("results").classList.add("on");
+    el("results").scrollIntoView({behavior:"smooth",block:"start"});
+  });
+}
+
+/* ---------- section renderers ---------- */
+function curPal(){ return STATE.pkg.palettes[STATE.pkg.paletteIndex]; }
+
+function rChead(icon,tag,title,regenLabel,regenAct){
+  var h='<div class="res-head"><div class="res-icon">'+icon+'</div>'+
+    '<span class="feat-tag">'+tag+'</span><h3>'+title+'</h3>';
+  if(regenLabel) h+='<button class="regen" data-act="regen" data-sec="'+regenAct+'">↻ '+regenLabel+'</button>';
+  return h+'</div>';
+}
+
+function secBanner(){
+  var st=STYLES[STATE.styleId], a=AUDIENCES[STATE.audId];
+  return '<div class="result-banner">'+
+    '<div><span class="eyebrow" style="color:var(--rg-peach)">Your rebrand package</span>'+
+    '<h2>'+esc(STATE.brand)+', reimagined.</h2>'+
+    '<div class="meta">Aesthetic: <b>'+st.label+'</b> &nbsp;·&nbsp; Audience: <b>'+a.label+'</b> &nbsp;·&nbsp; '+a.price+'</div></div>'+
+    '<div class="banner-actions">'+
+    '<button class="btn btn-ghost btn-sm" data-act="newdir">↻ Try a new direction</button>'+
+    '<button class="btn btn-ghost btn-sm" data-act="pdf">⤓ Save as PDF</button>'+
+    '<button class="btn btn-ghost btn-sm" data-act="restart">＋ New rebrand</button>'+
+    '</div></div>';
+}
+
+function secIdentity(){
+  var pkg=STATE.pkg, st=STYLES[STATE.styleId], pal=curPal();
+  var motif=STATE.motif||"wordmark";
+  var motifLabel=MOTIFS[motif].label.toLowerCase();
+  var threadNote = motif==="wordmark"
+    ? "The new concepts keep the brand <b>name</b> as the recognisable thread, modernised for a <b>"+st.label+"</b> rebrand."
+    : "Each concept carries the legacy <b>"+esc(motifLabel)+"</b> mark forward, redrawn for a <b>"+st.label+"</b> rebrand so loyal customers still recognise it.";
+  var h='<div class="res-card">'+
+    rChead("✦","Brand Identity Generator","Brand identity","New slogan","identity")+
+    '<p class="res-sub">A new slogan, a logo redesign that evolves the current logo, and a brand-personality profile.</p>'+
+    '<div class="slogan-box"><div class="lab">New brand slogan</div>'+
+    '<div class="slogan">“'+esc(pkg.slogan)+'”</div></div>'+
+    '<div class="evolution">'+
+      '<div class="evo-before"><span class="evo-tag">Before — current logo</span>'+
+        '<div class="evo-stage">'+buildLegacyLogo(STATE.brand,motif)+'</div></div>'+
+      '<div class="evo-mid"><div class="evo-arrow">&rarr;</div>'+
+        '<div class="evo-note">'+threadNote+'</div></div>'+
+    '</div>'+
+    '<h4 class="logo-head">After — new logo concepts <span>click any concept to choose it</span></h4>'+
+    '<div class="logo-grid">';
+  var shown=Math.min(pkg.logoShown,pkg.logoPool.length);
+  for(var i=0;i<shown;i++){
+    var spec=pkg.logoPool[i];
+    h+='<div class="logo-opt'+(i===pkg.logoIndex?" on":"")+'" data-act="logo" data-i="'+i+'">'+
+       '<div class="logo-stage">'+buildLogoConcept(STATE.brand,STATE.styleId,pal,spec)+'</div>'+
+       '<div class="cap"><span>'+LOGO_CAPTIONS[spec.layout]+'</span><span class="pick">✓ Chosen</span></div></div>';
+  }
+  h+='</div><div class="logo-more-wrap">';
+  if(shown<pkg.logoPool.length){
+    h+='<button class="more-btn" data-act="morelogos">✨ Generate 4 more concepts</button>'+
+       '<span class="logo-count">'+shown+' logo concepts generated — pick your favourite</span>';
+  } else {
+    h+='<span class="logo-count">All '+shown+' logo concepts generated — pick your favourite</span>';
+  }
+  h+='</div>'+
+    '<div class="personality" style="margin-top:22px;"><b>Brand personality.</b> '+pkg.personality+
+    '<div class="trait-row">';
+  pkg.traits.forEach(function(t){ h+='<span class="trait">'+t+'</span>'; });
+  h+='</div></div></div>';
+  return h;
+}
+
+function secPalette(){
+  var pkg=STATE.pkg, pal=curPal();
+  var h='<div class="res-card">'+
+    rChead("🎨","Color Palette Creator","Colour palette","New palette","palette")+
+    '<p class="res-sub">Colours matched to the aesthetic — with the psychology behind each one.</p>'+
+    '<div class="pal-tabs">';
+  pkg.palettes.forEach(function(p,i){
+    var mini="";
+    p.colors.slice(0,4).forEach(function(c){ mini+='<i style="background:'+c.hex+'"></i>'; });
+    h+='<button class="pal-tab'+(i===pkg.paletteIndex?" on":"")+'" data-act="pal" data-i="'+i+'">'+
+       '<span class="mini">'+mini+'</span>'+esc(p.name)+'</button>';
+  });
+  h+='</div><div class="swatches">';
+  pal.colors.forEach(function(c){
+    h+='<div class="swatch">'+
+       '<div class="chip-color" style="background:'+c.hex+'"><span class="hex">'+c.hex.toUpperCase()+'</span></div>'+
+       '<div class="sw-meta"><div class="sw-role">'+c.role+'</div>'+
+       '<div class="sw-name">'+esc(c.name)+'</div>'+
+       '<div class="sw-note">'+hueMeaning(c.hex)+'</div></div></div>';
+  });
+  h+='</div><div class="pal-story"><b>Why these colours.</b> '+esc(pal.story)+'</div></div>';
+  return h;
+}
+
+function secTypography(){
+  var st=STYLES[STATE.styleId], pal=curPal(), m=roleMap(pal);
+  var h='<div class="res-card">'+
+    rChead("🔤","Typography &amp; Design Suggestions","Typography &amp; design","","")+
+    '<p class="res-sub">Recommended fonts, layout rules and a signature pattern.</p>'+
+    '<div class="type-grid">'+
+    '<div class="type-card"><div class="role">Display / headline font</div>'+
+    '<div class="fname">'+st.fonts.display+'</div>'+
+    '<div class="specimen-big" style="font-family:'+st.fonts.displayCss+'">Aa</div>'+
+    '<div class="specimen-sm" style="font-family:'+st.fonts.displayCss+'">'+esc(STATE.brand)+' — the rebrand</div></div>'+
+    '<div class="type-card"><div class="role">Body / text font</div>'+
+    '<div class="fname">'+st.fonts.body+'</div>'+
+    '<div class="specimen-big" style="font-family:'+st.fonts.bodyCss+'">Aa</div>'+
+    '<div class="specimen-sm" style="font-family:'+st.fonts.bodyCss+'">Beauty, colour and confidence — built for every face. 0123</div></div>'+
+    '</div>'+
+    '<div class="pal-story" style="margin-bottom:18px;"><b>The pairing.</b> '+st.fonts.pairNote+'</div>'+
+    '<div class="design-cols">'+
+    '<div><h4 style="font-size:15px;margin-bottom:4px;">Layout &amp; design rules</h4><ul class="tip-list">';
+  st.layout.forEach(function(t){ h+='<li>'+esc(t)+'</li>'; });
+  h+='</ul></div>'+
+    '<div class="pattern-card"><div class="pat-stage">'+patternTile(st.pattern,m.primary,m.surface)+'</div>'+
+    '<div class="pat-cap"><b>'+PAT_NAME[st.pattern]+'</b>Use as a signature texture on packaging, social tiles and ad backgrounds.</div></div>'+
+    '</div></div>';
+  return h;
+}
+
+function secSocial(){
+  var pkg=STATE.pkg, st=STYLES[STATE.styleId];
+  var handle="@"+STATE.brand.toLowerCase().replace(/[^a-z0-9]/g,"");
+  var tags=st.social.hashtags.concat(["#"+STATE.brand.replace(/[^A-Za-z0-9]/g,"")+"Rebrand"]);
+  var h='<div class="res-card">'+
+    rChead("📱","Social Media Post Generator","Social content","New caption","social")+
+    '<p class="res-sub">Launch content styled for Instagram and TikTok.</p>'+
+    '<div class="social-grid">'+
+    '<div class="social-col"><h4>Instagram post <span class="platform">1080 × 1080</span></h4>'+
+    '<div class="post-frame">'+buildSocialSquare(STATE,pkg)+'</div>'+
+    '<div class="caption"><span class="handle">'+esc(handle)+'</span> '+esc(pkg.socialCaption)+
+    '<span class="tags">'+tags.join(" ")+'</span></div></div>'+
+    '<div class="social-col"><h4>TikTok / Story <span class="platform">1080 × 1920</span></h4>'+
+    '<div class="post-frame">'+buildSocialStory(STATE,pkg)+'</div>'+
+    '<div class="caption"><span class="handle">'+esc(handle)+'</span> POV: your favourite brand just got a glow-up. '+
+    'Hook viewers in the first 2 seconds with the new logo reveal, then show the palette and packaging.'+
+    '<span class="tags">'+tags.slice(0,3).join(" ")+' #fyp</span></div></div>'+
+    '</div></div>';
+  return h;
+}
+
+function secPoster(){
+  var st=STYLES[STATE.styleId];
+  var h='<div class="res-card">'+
+    rChead("📰","Magazine Advertisement Creator","Magazine ad","New layout","poster")+
+    '<p class="res-sub">A print-style advertisement that presents the rebrand professionally.</p>'+
+    '<div class="poster-wrap">'+
+    '<div class="poster-frame">'+buildPoster(STATE,STATE.pkg)+'</div>'+
+    '<div class="poster-notes">'+
+    '<h4>How the ad works</h4>'+
+    '<p>The headline leads with the new slogan in the brand’s display font, so the message lands before anything else.</p>'+
+    '<h4>The hero product</h4>'+
+    '<p>A single product sits across the colour block, drawing the eye and showing the new packaging direction.</p>'+
+    '<h4>The colour strip</h4>'+
+    '<p>The full palette runs along the base — a quiet way to teach readers the brand’s new identity.</p>'+
+    '<h4>The tone</h4>'+
+    '<p>“'+esc(st.mood.statement)+'” anchors the lower half so the ad feels like an editorial, not just a sales pitch.</p>'+
+    '</div></div></div>';
+  return h;
+}
+
+function secMood(){
+  var st=STYLES[STATE.styleId], pal=curPal(), m=roleMap(pal);
+  var primN=pal.colors[0], secN=pal.colors[1], accN=pal.colors[2];
+  function swTile(c){
+    return '<div class="mood-tile" style="background:'+c.hex+'">'+
+      '<span style="margin:auto auto 12px 14px;font-size:11px;font-weight:700;color:'+readableOn(c.hex)+
+      ';background:rgba(255,255,255,.16);padding:3px 9px;border-radius:100px;">'+esc(c.name)+'</span></div>';
+  }
+  var h='<div class="res-card">'+
+    rChead("🧵","Mood Board Generator","Mood board","Reshuffle board","mood")+
+    '<p class="res-sub">A visual inspiration board: colours, textures, makeup styles and themes.</p>'+
+    '<div class="mood-grid">'+
+    '<div class="mood-tile wide mood-kw"><span class="kw-lab">Aesthetic keywords</span>'+
+    '<span class="kw-words">';
+  st.mood.keywords.forEach(function(k){ h+='<span>'+esc(k)+'</span>'; });
+  h+='</span></div>'+
+    swTile(primN)+swTile(accN)+
+    '<div class="mood-tile wide" style="padding:0">'+patternTile(st.pattern,m.primary,m.surface)+'</div>'+
+    '<div class="mood-tile" style="background:linear-gradient(135deg,'+m.primary+','+m.accent+')"></div>'+
+    swTile(secN)+
+    '<div class="mood-tile wide mood-look"><span class="ml-lab">Signature makeup look</span><p>'+esc(st.mood.makeup)+'</p></div>'+
+    '<div class="mood-tile wide mood-statement"><p>“'+esc(st.mood.statement)+'”</p></div>'+
+    '</div>'+
+    '<div class="pal-story" style="margin-top:16px;"><b>Texture direction.</b> '+esc(st.mood.texture)+'.</div>'+
+    '</div>';
+  return h;
+}
+
+function secPackaging(){
+  var st=STYLES[STATE.styleId], pal=curPal(), m=roleMap(pal);
+  function packIcon(kind){
+    var s='<svg viewBox="0 0 200 170" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:100%;display:block"><rect width="200" height="170" fill="'+m.surface+'"/>';
+    if(kind==="box"){
+      s+='<polygon points="58,72 100,48 170,48 128,72" fill="'+lighten(m.primary,0.1)+'"/>';
+      s+='<polygon points="128,72 170,48 170,120 128,144" fill="'+lighten(m.primary,-0.12)+'"/>';
+      s+='<rect x="58" y="72" width="70" height="72" fill="'+m.primary+'"/>';
+      s+='<rect x="70" y="92" width="46" height="5" fill="'+readableOn(m.primary)+'" opacity="0.85"/>';
+      s+='<rect x="70" y="104" width="30" height="4" fill="'+readableOn(m.primary)+'" opacity="0.5"/>';
+    } else if(kind==="bottle"){
+      s+=productGroup(pal,100,52,0.62);
+    } else {
+      s+='<ellipse cx="100" cy="150" rx="34" ry="8" fill="'+m.ink+'" opacity="0.12"/>';
+      s+='<rect x="80" y="30" width="40" height="20" rx="4" fill="'+m.ink+'"/>';
+      s+='<path d="M78 52 H122 V132 Q100 150 78 132 Z" fill="'+m.secondary+'"/>';
+      s+='<rect x="78" y="70" width="44" height="34" fill="'+m.surface+'"/>';
+      s+='<rect x="86" y="80" width="28" height="4" fill="'+m.primary+'"/>';
+      s+='<rect x="86" y="90" width="20" height="3" fill="'+m.ink+'" opacity="0.5"/>';
+    }
+    return s+'</svg>';
+  }
+  var kinds=["box","bottle","tube"];
+  var h='<div class="res-card">'+
+    rChead("📦","Packaging Ideas","Packaging direction","","")+
+    '<p class="res-sub">Packaging concepts that carry the new identity onto the shelf.</p>'+
+    '<div class="pack-grid">';
+  st.packaging.forEach(function(p,i){
+    h+='<div class="pack-card"><div class="pack-stage">'+packIcon(kinds[i])+'</div>'+
+       '<div class="pack-info"><b>'+esc(p.name)+'</b><p>'+esc(p.desc)+'</p></div></div>';
+  });
+  h+='</div></div>';
+  return h;
+}
+
+function secForecast(){
+  var fc=STATE.pkg.forecast, st=STYLES[STATE.styleId], a=AUDIENCES[STATE.audId];
+  var ratioPct=(fc.mktRatio*100).toFixed(0);
+  var compWord={low:"low",med:"medium",high:"high"}[fc.comp];
+  var h='<div class="res-card">'+
+    rChead("📈","Sales &amp; Revenue Forecast","Growth forecast","","")+
+    '<p class="res-sub">A transparent projection of how the rebrand could affect sales.</p>';
+  if(fc.sample){
+    h+='<div class="pal-story" style="margin-bottom:18px;background:#fdf1e9;">'+
+       '<b>Sample figures.</b> This forecast uses an example revenue of '+fmtMoney(fc.revenue)+
+       '. Add your own numbers in the builder above for a forecast tailored to your business.</div>';
+  }
+  h+='<div class="forecast-top">'+
+    '<div class="stat"><div class="stat-val grad">'+fmtPct(fc.y3)+'</div><div class="stat-lab">Revenue uplift by Year 3</div></div>'+
+    '<div class="stat"><div class="stat-val">'+fmtMoney(fc.extraY3annual)+'</div><div class="stat-lab">Extra revenue in Year 3</div></div>'+
+    '<div class="stat"><div class="stat-val">'+fmtMoney(fc.extra3yr)+'</div><div class="stat-lab">Added revenue over 3 years</div></div>'+
+    '<div class="stat"><div class="stat-val">'+fc.fitLabel+'</div><div class="stat-lab">Style–audience fit</div></div>'+
+    '</div>'+
+    '<div class="chart-box"><h4>Projected annual revenue</h4>'+
+    '<div class="chart-sub">Comparing revenue with and without the rebrand, assuming the baseline stays flat.</div>'+
+    buildChart(fc)+'</div>'+
+    '<div class="method"><h4>How this forecast is calculated</h4>'+
+    '<p>ReGlow uses a transparent model rather than a guess. Published brand-consistency research links a well-executed rebrand to revenue gains of roughly 10–20%, so the model starts from a <code>12%</code> base uplift and adjusts it for three real factors:</p>'+
+    '<div class="formula">Projected uplift = 12% base &times; '+fc.fit.toFixed(2)+' fit &times; '+fc.mktAmp.toFixed(2)+' marketing &times; '+fc.compF.toFixed(2)+' competition = <b>'+(fc.full*100).toFixed(1)+'%</b></div>'+
+    '<p><b>Style–audience fit ('+fc.fit.toFixed(2)+'×).</b> A '+st.label+' rebrand aimed at '+a.label.toLowerCase()+' is a <b>'+fc.fitLabel.toLowerCase()+'</b> match — strong pairings amplify the uplift, mismatched ones reduce it.<br>'+
+    '<b>Marketing support ('+fc.mktAmp.toFixed(2)+'×).</b> Your marketing spend is about '+ratioPct+'% of revenue. A rebrand performs better when it is actively promoted, with diminishing returns as spend rises.<br>'+
+    '<b>Competitive landscape ('+fc.compF.toFixed(2)+'×).</b> You selected a '+compWord+'-competition market, which makes capturing new customers '+(fc.compF>1?"a little easier":fc.compF<1?"harder":"neither easier nor harder")+'.</p>'+
+    '<p>The full uplift is then phased in gradually — about 45% in Year 1, 80% in Year 2 and 100% by Year 3 — because rebrands take time to reach customers.</p>'+
+    '<div class="disclaimer">This is an educational estimate built for a school project, not professional financial advice. Real results depend on product quality, execution, timing and many factors a model cannot capture. Rebrands also carry risk and can underperform if they confuse loyal customers.</div>'+
+    '</div></div>';
+  return h;
+}
+
+function renderResults(){
+  var c=el("resultsContent");
+  c.innerHTML=secBanner()+secIdentity()+secPalette()+secTypography()+
+    secSocial()+secPoster()+secMood()+secPackaging()+secForecast();
+}
+
+/* ---------- customisation actions ---------- */
+function regen(sec){
+  var pkg=STATE.pkg, st=STYLES[STATE.styleId];
+  if(sec==="identity"){
+    var ni=pkg.sloganIdx;
+    while(ni===pkg.sloganIdx && st.slogans.length>1) ni=Math.floor(Math.random()*st.slogans.length);
+    pkg.sloganIdx=ni; pkg.slogan=st.slogans[ni];
+    pkg.traits=shuffle(st.traits).slice(0,3);
+    pkg.personality=buildPersonality(STATE,pkg);
+    pkg.socialCaption=buildSocialCaption(STATE,pkg);
+  } else if(sec==="palette"){
+    pkg.palettes[2]=derivePalette(st.palettes[0]);
+    pkg.paletteIndex=2;
+  } else if(sec==="social"){
+    pkg.socialCaption=buildSocialCaption(STATE,pkg);
+  } else if(sec==="poster"){
+    var pi=pkg.sloganIdx;
+    while(pi===pkg.sloganIdx && st.slogans.length>1) pi=Math.floor(Math.random()*st.slogans.length);
+    pkg.sloganIdx=pi; pkg.slogan=st.slogans[pi];
+    pkg.socialCaption=buildSocialCaption(STATE,pkg);
+  } else if(sec==="mood"){
+    st.mood.keywords=shuffle(st.mood.keywords);
+  }
+  renderResults();
+}
+function onResultsClick(e){
+  var t=e.target.closest("[data-act]");
+  if(!t) return;
+  var act=t.getAttribute("data-act");
+  if(act==="logo"){
+    var i=+t.getAttribute("data-i");
+    STATE.pkg.logoIndex=i;
+    var opts=el("resultsContent").querySelectorAll(".logo-opt");
+    for(var k=0;k<opts.length;k++) opts[k].classList.toggle("on",k===i);
+  } else if(act==="pal"){
+    STATE.pkg.paletteIndex=+t.getAttribute("data-i");
+    renderResults();
+  } else if(act==="regen"){
+    regen(t.getAttribute("data-sec"));
+  } else if(act==="morelogos"){
+    STATE.pkg.logoShown=Math.min(STATE.pkg.logoShown+4,STATE.pkg.logoPool.length);
+    renderResults();
+  } else if(act==="newdir"){
+    runLoader(function(){
+      STATE.pkg=buildPackage(STATE);
+      renderResults();
+      el("results").scrollIntoView({behavior:"smooth",block:"start"});
+    });
+  } else if(act==="pdf"){
+    window.print();
+  } else if(act==="restart"){
+    el("create").scrollIntoView({behavior:"smooth",block:"start"});
+  }
+}
+
+/* ---------- init ---------- */
+function init(){
+  renderChips();
+  /* the legacy-logo motif defaults to "Wordmark" so generation always works */
+  var mw=el("motifGrid").querySelector('[data-motif="wordmark"]');
+  if(mw) mw.classList.add("on");
+  el("styleGrid").addEventListener("click",function(e){
+    var c=e.target.closest(".chip"); if(!c) return;
+    STATE.styleId=c.getAttribute("data-style");
+    var ch=el("styleGrid").children;
+    for(var i=0;i<ch.length;i++) ch[i].classList.toggle("on",ch[i]===c);
+    updateSummary();
+  });
+  el("audGrid").addEventListener("click",function(e){
+    var c=e.target.closest(".chip"); if(!c) return;
+    STATE.audId=c.getAttribute("data-aud");
+    var ch=el("audGrid").children;
+    for(var i=0;i<ch.length;i++) ch[i].classList.toggle("on",ch[i]===c);
+    updateSummary();
+  });
+  el("motifGrid").addEventListener("click",function(e){
+    var c=e.target.closest(".chip"); if(!c) return;
+    STATE.motif=c.getAttribute("data-motif");
+    var ch=el("motifGrid").children;
+    for(var i=0;i<ch.length;i++) ch[i].classList.toggle("on",ch[i]===c);
+  });
+  el("brandName").addEventListener("keydown",function(e){ if(e.key==="Enter") onGenerate(); });
+  el("generateBtn").addEventListener("click",onGenerate);
+  el("resultsContent").addEventListener("click",onResultsClick);
+
+  /* scroll reveal */
+  if("IntersectionObserver" in window){
+    var io=new IntersectionObserver(function(en){
+      en.forEach(function(x){ if(x.isIntersecting){ x.target.classList.add("in"); io.unobserve(x.target); } });
+    },{threshold:0.15});
+    document.querySelectorAll(".reveal").forEach(function(n){ io.observe(n); });
+  } else {
+    document.querySelectorAll(".reveal").forEach(function(n){ n.classList.add("in"); });
+  }
+}
+if(document.readyState==="loading") document.addEventListener("DOMContentLoaded",init);
+else init();
+
+</script>
+</body>
+</html>
